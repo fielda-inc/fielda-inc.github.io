@@ -1,0 +1,19 @@
+.ranking-landing .lp-first-pick {
+  box-sizing: border-box;
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 18px clamp(16px, 3vw, 32px) 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  background: #eef7fc;
+  color: #234456;
+}
+.lp-first-pick p { margin: 0 0 3px; font-size: 1rem; font-weight: 700; color: #155d90; }
+.lp-first-pick strong { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.ranking-landing .lp-first-pick .focus-button { flex: 0 1 auto; width: auto; margin: 0; }
+.ranking-landing .lp-first-pick + .select-compare { max-width: 860px; margin-top: 38px; padding-top: 0; background: white; }
+@media (max-width: 680px) {
+  .ranking-landing .lp-first-pick { flex-direction: column; align-items: stretch; text-align: center; }
+}
