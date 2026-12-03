@@ -1,0 +1,61 @@
+/* Variant B starts with the same ranking used in the comparison table. */
+html[data-aichi-rank="b"] .lp-photo-hero picture,
+html[data-aichi-rank="b"] main > .lp-first-pick {
+  display: none;
+}
+html[data-aichi-rank="b"] .lp-photo-hero {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 38px) 16px 16px;
+  text-align: center;
+}
+html[data-aichi-rank="b"] .lp-photo-hero__heading {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  overflow: visible;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: #174d76;
+  font-size: clamp(24px, 5.7vw, 38px);
+  line-height: 1.35;
+}
+html[data-aichi-rank="b"] main > #s-compare {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-top: 0;
+}
+html[data-aichi-rank="b"] #s-compare > .select-section-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html[data-aichi-rank="b"] #s-compare .aichi-ranking-pick-cell {
+  padding: 0;
+  background: #eef7fc;
+}
+html[data-aichi-rank="b"] .aichi-ranking-pick-cell .lp-first-pick {
+  max-width: none;
+  padding: 14px 16px 18px;
+}
+html[data-aichi-rank="b"] .lp-first-pick strong {
+  display: block;
+  text-wrap: balance;
+}
+@media (max-width: 385px) {
+  html[data-aichi-rank="b"] #s-compare table {
+    min-width: 0;
+  }
+  html[data-aichi-rank="b"] #s-compare .lp-rank-crown {
+    width: min(68px, 100%);
+    height: 68px;
+  }
+  html[data-aichi-rank="b"] #s-compare .select-compare__official {
+    white-space: normal;
+  }
+}
