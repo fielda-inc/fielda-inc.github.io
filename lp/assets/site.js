@@ -273,10 +273,10 @@
   tag.src = 'https://www.clarity.ms/tag/zkhe1jid7n';
   document.head.appendChild(tag);
 
-  var table = document.querySelector('#s-compare .select-compare__table');
+  var comparison = document.querySelector('#s-compare .select-compare__table, #s-compare [data-comparison-list]');
   var isLanding = /^\/lp\//.test(window.location.pathname);
-  clarity('set', 'page_type', isLanding ? 'ad_lp' : table ? 'ranking' : 'other');
-  if (!table && !isLanding) return;
+  clarity('set', 'page_type', isLanding ? 'ad_lp' : comparison ? 'ranking' : 'other');
+  if (!comparison && !isLanding) return;
 
   var links = Array.from(document.querySelectorAll('a[data-company="clean-estate"][data-cta]')).filter(function (link) {
     return link.hostname === 'clean-estate.co.jp' || link.hostname === 'www.clean-estate.co.jp';
@@ -297,7 +297,7 @@
     entries.forEach(function (entry) {
       if (!entry.isIntersecting || entry.intersectionRatio <= 0) return;
       var node = entry.target;
-      if (node === table) {
+      if (node === comparison) {
         clarity('event', 'comparison_view');
       } else {
         if (entry.intersectionRatio < 0.5) return;
@@ -311,6 +311,6 @@
       observer.unobserve(node);
     });
   }, { threshold: [0, 0.001, 0.5] });
-  if (table) observer.observe(table);
+  if (comparison) observer.observe(comparison);
   links.forEach(function (link) { observer.observe(link); });
 })();
