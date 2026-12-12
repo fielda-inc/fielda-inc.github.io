@@ -258,11 +258,25 @@
   }
 })();
 
+// Short mobile screens pin the offer banner only after the opening links have passed.
+(function () {
+  var hero = document.querySelector('.lp-photo-hero--pricing');
+  if (!hero || !('IntersectionObserver' in window)) return;
+  function placeBanner(bottom) {
+    hero.classList.toggle('lp-fv-past', bottom <= 0);
+  }
+  placeBanner(hero.getBoundingClientRect().bottom);
+  new IntersectionObserver(function (entries) {
+    placeBanner(entries[0].boundingClientRect.bottom);
+  }).observe(hero);
+})();
+
 // Microsoft Clarity: compare the visibility and use of ranking links on the public site.
 (function () {
   'use strict';
   if (!/^(www\.)?hajimete-tokusyuseisou\.com$/.test(window.location.hostname)) return;
   if (/^\/(contact|mitsumori)(\/|$)/.test(window.location.pathname) || document.querySelector('[data-contact-form]')) return;
+  if (/^\/lp\/aichi(?:\/index\.html|\/)?$/.test(location.pathname) && ['a', 'b'].includes(new URLSearchParams(location.search).get('rank_preview'))) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.clarity) return;
 
   var clarity = window.clarity = function () {

@@ -1,14 +1,40 @@
 .lp-photo-hero--pricing {
+  max-width: clamp(660px, 82vh, 820px);
+  margin: 10px auto 0;
+  border-bottom: 1px solid #c9deec;
+  color: #103c59;
+}
+.lp-fv-visual { position: relative; background: #edf6fb; }
+.lp-photo-hero--pricing .lp-fv-advisor-art { display: none; }
+html[data-aichi-fv="b"] .lp-fv-ranking-art { display: none; }
+html[data-aichi-fv="b"] .lp-fv-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(84px, 26%, 190px);
+  align-items: center;
+}
+html[data-aichi-fv="b"] .lp-fv-advisor-art { display: block; }
+html[data-aichi-fv="b"] .lp-fv-visual .lp-photo-hero__heading {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 12px clamp(14px, 4vw, 36px);
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  color: #103c59;
+  font-size: clamp(1.35rem, 3.8vw, 2.2rem);
+  line-height: 1.45;
+}
+.lp-fv-visual .lp-photo-hero__heading span { display: block; }
+.lp-hero-price {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  border-bottom: 1px solid #c9deec;
-  background: #edf6fb;
-}
-.lp-hero-price {
-  padding: clamp(16px, 3vw, 28px);
+  gap: 12px;
+  padding: 18px clamp(16px, 3vw, 28px) 16px;
+  border-top: 1px solid #d8e8f1;
   background: #fff;
-  color: #103c59;
 }
 .lp-hero-price p { margin: 0; }
 .lp-hero-price__company { font-size: 1rem; font-weight: 700; }
@@ -16,8 +42,13 @@
 .lp-hero-price__amount { color: #075b9d; font-weight: 700; line-height: 1.25; }
 .lp-hero-price__amount strong { font-size: clamp(2rem, 5vw, 2.65rem); font-variant-numeric: tabular-nums; }
 .lp-hero-price__amount small { font-size: .8rem; }
-.lp-hero-price__note { padding-block: 5px 12px; font-size: .84rem; line-height: 1.5; }
-.lp-hero-price .focus-button { width: 100%; min-height: 44px; }
+.lp-hero-price__note { padding-top: 5px; font-size: .84rem; line-height: 1.5; }
+:root body.ranking-page.ranking-page--select .lp-hero-price .focus-button {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 34px 10px 10px;
+  font-size: clamp(.9rem, 4vw, 1rem);
+}
 .lp-hero-price__inquiry {
   display: flex;
   align-items: center;
@@ -29,30 +60,13 @@
   text-underline-offset: .2em;
 }
 @media (max-width: 760px) {
-  .lp-photo-hero--quick {
-    display: grid;
-    grid-template-columns: 1fr clamp(84px, 26vw, 128px);
-    align-items: center;
-    margin: 0 auto;
-    background: #edf6fb;
-  }
-  .lp-photo-hero--quick .lp-photo-hero__heading {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    padding: 8px 14px;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-    text-wrap: balance;
-    font-size: clamp(1.25rem, 4.9vw, 1.6rem);
-    line-height: 1.45;
-    color: #103c59;
-  }
-  .lp-photo-hero--quick .lp-photo-hero__heading span { display: block; }
-  .lp-hero-price {
-    grid-column: 1 / -1;
-    padding: 12px clamp(14px, 5vw, 28px) 4px;
-  }
+  .lp-photo-hero--pricing { max-width: 100%; margin: 0 auto; }
+  html[data-aichi-fv="b"] .lp-fv-visual { grid-template-columns: minmax(0, 1fr) clamp(84px, 26vw, 128px); }
+  html[data-aichi-fv="b"] .lp-fv-visual .lp-photo-hero__heading { padding: 8px 14px; font-size: clamp(1.25rem, 4.9vw, 1.6rem); }
+  .lp-hero-price { display: block; padding: 12px clamp(14px, 5vw, 28px) 4px; }
+  .lp-hero-price__actions { margin-top: 12px; }
+}
+/* On short phones the fixed banner would cover the links below the photo. */
+@media (max-width: 760px) and (max-height: 650px) {
+  .lp-photo-hero--pricing:not(.lp-fv-past) ~ .lp-campaign-banner { position: static; }
 }
