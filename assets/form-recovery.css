@@ -1,0 +1,24 @@
+.form-recovery {
+  margin: .75rem 0;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+  background: #fff;
+  padding: .85rem 1rem;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.form-recovery [hidden], .form-recovery[hidden] { display: none; }
+.form-recovery__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.form-recovery button {
+  padding: .6rem .85rem;
+  border: 1px solid var(--ao);
+  border-radius: .4rem;
+  color: var(--ao-deep);
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.form-recovery [data-mail-preview]:not([hidden]) { display: block; margin-top: .65rem; }
+.form-recovery textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+.form-recovery [data-mail-message]:not(:empty) { margin-top: .6rem; }
+.form-mail a { overflow-wrap: anywhere; }

@@ -22,6 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/biz-udpgothic-japanese-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=20261115-dir">
 <link rel="stylesheet" href="/assets/contact.css?v=20261108">
+<link rel="stylesheet" href="/assets/form-recovery.css?v=20261212">
 <link rel="stylesheet" href="/assets/controls.css?v=20260924-pressable">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
@@ -168,8 +169,20 @@
 </fieldset>
 <button class="btn-submit contact-submit" type="submit">無料で相談する</button>
 <p class="form-status" data-submit-status role="status" aria-live="polite" tabindex="-1"></p>
+<div data-form-recovery class="form-recovery" hidden>
+<div data-mail-actions hidden>
+<p>入力内容をメールに引き継げます。メールアプリで内容を確認してから送信してください。</p>
+<div class="form-recovery__actions">
+<button type="button" data-mail-compose>入力内容でメールを作成</button>
+<button type="button" data-mail-copy>メール本文をコピー</button>
+</div>
+<label data-mail-preview hidden>メール本文<textarea readonly rows="6" data-mail-body></textarea></label>
+<p role="status" aria-live="polite" data-mail-message></p>
+</div>
+</div>
+<p class="field__h form-mail">メールでのご相談は <a href="mailto:info@hajimete-tokusyuseisou.com" data-form-mail>info@hajimete-tokusyuseisou.com</a> でも受け付けています。</p>
+<script src="/assets/form-recovery.js?v=20261212" defer></script>
 <p class="field__h">送っても、依頼や契約は始まりません。<a href="/operator/">運営者</a>が読んで、ご記入の宛先にお返事します（日をまたぐことがあります）。</p>
-<p class="field__h form-mail">メールでも受け付けています：<a href="mailto:info@hajimete-tokusyuseisou.com">info@hajimete-tokusyuseisou.com</a></p>
 <noscript><p>フォームの送信にはJavaScriptが必要です。上のメール窓口をご利用ください。</p><style>[data-contact-form] .btn-submit{display:none}</style></noscript>
 </div>
 </div>
@@ -263,6 +276,6 @@
 <p class="foot__copy">© はじめての特殊清掃</p>
 </footer>
 
-<script src="/assets/site.js?v=20261115-labels" defer></script>
+<script src="/assets/site.js?v=20261212-form" defer></script>
 </body>
 </html>

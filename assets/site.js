@@ -41,7 +41,8 @@
   revealHash(location.hash);
 
   function track(name, params) {
-    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    // 計測が失敗してもフォームの送信を止めない。
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (_) {}
     if (window.__hts_debug) console.log('[event]', name, params || {});
   }
 
@@ -53,8 +54,8 @@
     if (typeof window.gtag !== 'function') { next(); return; }
     var p = { event_callback: next, transport_type: 'beacon' };
     for (var k in params) p[k] = params[k];
-    window.gtag('event', name, p);
     window.setTimeout(next, 1200);
+    try { window.gtag('event', name, p); } catch (_) { next(); }
   }
 
   // 相談フォームへ来る直前のページ。どのページの相談ボタンから来たかを、フォームの記録に添える。
@@ -172,6 +173,7 @@
     // 11/7までは form_submit をボタンを押した時点で送っていたため、受付されていない送信も数えていた。
     var submitting = false;
     var accepted = false;
+    var recovery = form.querySelector('[data-form-recovery]');
     window.addEventListener('pagehide', function () {
       if (submitting && !accepted) track('form_send_abandon', { location: location.pathname, from: from, transport_type: 'beacon' });
     });
@@ -184,13 +186,13 @@
 
       var button = form.querySelector('[type="submit"]');
       var status = form.querySelector('[data-submit-status]');
-      var data = Object.fromEntries(new FormData(form));
+      // 通常フォームと同じ符号化を使い、送信前のクロスオリジン OPTIONS を不要にする。
+      var data = new URLSearchParams(new FormData(form));
       var controller = new AbortController();
       var timeout = window.setTimeout(function () { controller.abort(); }, 30000);
       var reason = 'network';
-      var detail = '';
-      accepted = false;
       submitting = true;
+      if (recovery) recovery.hidden = true;
       button.disabled = true;
       button.textContent = '送信しています…';
       form.setAttribute('aria-busy', 'true');
@@ -203,36 +205,35 @@
         endpoint.pathname = '/ajax' + endpoint.pathname;
         var response = await fetch(endpoint.href, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data),
+          headers: { 'Accept': 'application/json' },
+          body: data,
           credentials: 'omit',
           signal: controller.signal
         });
-        reason = 'bad_response';
-        var result = await response.json();
         if (!response.ok) {
           reason = 'http_' + response.status;
           throw new Error('submission_not_accepted');
         }
+        reason = 'bad_response';
+        var result = await response.json();
         // このAPIは文字列の "false" も返す。truthy判定では失敗を成功にしてしまう。
         if (result.success !== true && result.success !== 'true') {
           reason = 'not_accepted';
-          // 送信先の説明文（有効化が必要、など）。入力内容は含まれない。
-          detail = String(result.message || '').slice(0, 90);
           throw new Error('submission_not_accepted');
         }
         accepted = true;
         button.textContent = '送信しました';
         status.textContent = '送信を受け付けました。完了画面へ移動します。';
         trackThen('form_submit', { location: location.pathname, from: from }, function () {
-          window.location.assign(data._next);
+          window.location.assign(data.get('_next'));
         });
       } catch (_) {
         if (controller.signal.aborted) reason = 'timeout';
         status.classList.add('form-status--error');
-        status.textContent = '送信の受付を確認できませんでした。入力内容は残っています。時間をおいて再度お試しいただくか、下のメール窓口へご連絡ください。';
+        status.textContent = '送信の受付を確認できませんでした。入力内容は残っています。メールでもご相談いただけます。';
+        if (recovery) recovery.hidden = false;
         status.focus();
-        track('form_submit_error', { location: location.pathname, from: from, reason: reason, detail: detail });
+        track('form_submit_error', { location: location.pathname, from: from, reason: reason });
       } finally {
         window.clearTimeout(timeout);
         form.removeAttribute('aria-busy');
