@@ -220,10 +220,10 @@ body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin: 14px 0 0; f
     margin-top: 0;
   }
   .lp-aichi-safety__body p span { display: inline-block; max-width: 100%; }
-  #s-compare { margin-bottom: 20px; }
-  #compare-heading { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.45; }
-  #compare-heading br { display: none; }
-  #compare-heading .lp-rank-heading__benefit { display: inline-block; }
+  #s-rank .lp-aichi-profiles-title { margin-bottom: 20px; }
+  #aichi-profiles-heading, #compare-heading { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.45; }
+  #aichi-profiles-heading br { display: none; }
+  #aichi-profiles-heading .lp-rank-heading__benefit { display: inline-block; }
 
   /* Use the existing tracked offer link in the reading flow until the page has a side gutter. */
   body:has(.lp-campaign-banner__desktop) { padding-bottom: 0; }
@@ -269,3 +269,18 @@ body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin: 14px 0 0; f
   }
   .lp-campaign-banner__desktop { padding: 10px 11px; }
 }
+
+#s-rank > .select-compare {
+  margin: 0 auto clamp(32px, 4vw, 48px);
+  padding: 0;
+  background: transparent;
+}
+#s-compare .select-section-title { margin-bottom: 16px; }
+#s-compare .select-compare__table { min-width: 0; }
+#s-compare .select-compare__head { padding: 10px 4px; }
+#s-compare .lp-rank-crown { width: 48px; height: 48px; margin-bottom: 2px; }
+#s-compare .select-compare__rank { min-height: 3em; margin-bottom: 5px; font-size: 17px; }
+#s-compare .rank-overview__logo { height: clamp(32px, 5vw, 48px); }
+#s-compare .sym-cell { padding: 10px 4px; }
+#s-compare .sym-cell > .sym { width: 32px; height: 32px; margin-bottom: 3px; padding: 2px; }
+#s-compare .sym__sub { margin-top: 2px; font-size: 14px; line-height: 1.45; }
