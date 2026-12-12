@@ -243,6 +243,10 @@ body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin: 14px 0 0; f
 }
 
 @media (min-width: 1360px) {
+  .lp-warning-graphic {
+    max-width: var(--aichi-content-width);
+    margin-inline: auto;
+  }
   .lp-campaign-banner:has(.lp-campaign-banner__desktop) {
     position: fixed;
     inset: auto 14px 16px auto;
