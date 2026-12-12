@@ -164,3 +164,90 @@ body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin: 14px 0 0; f
   .lp-aichi-cases { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 10px; }
   .lp-aichi-case { grid-row: auto; }
 }
+
+@media (min-width: 761px) {
+  body.ranking-landing--campaign {
+    --aichi-content-width: min(62rem, calc(100% - 48px));
+  }
+  .lp-photo-hero--pricing, .ranking-page--select #s-rank {
+    box-sizing: border-box;
+    width: var(--aichi-content-width);
+    max-width: none;
+    margin-inline: auto;
+  }
+  .lp-photo-hero--pricing .lp-fv-visual {
+    max-width: clamp(660px, 82vh, 820px);
+    margin-inline: auto;
+  }
+  .lp-hero-price {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    gap: clamp(20px, 3vw, 48px);
+    padding: 20px clamp(20px, 3vw, 36px) 18px;
+  }
+  .ranking-page--select #s-rank {
+    padding-inline: 0;
+    padding-top: clamp(22px, 2.2vw, 32px);
+  }
+  .lp-aichi-safety {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas: "label explanation" "title explanation";
+    gap: 6px clamp(20px, 3vw, 42px);
+    max-width: none;
+    margin-bottom: clamp(28px, 3vw, 40px);
+    padding: 18px clamp(20px, 3vw, 36px);
+  }
+  .lp-aichi-safety__label { grid-area: label; place-self: end start; }
+  body.ranking-landing .lp-aichi-safety h2 {
+    grid-area: title;
+    align-self: start;
+    margin: 0;
+    font-size: clamp(23px, 2vw, 29px);
+  }
+  .lp-aichi-safety__body { grid-area: explanation; align-self: center; }
+  .lp-aichi-safety__body p span { display: inline-block; max-width: 100%; }
+  #s-compare { margin-bottom: 20px; }
+  #compare-heading { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.45; }
+  #compare-heading br { display: none; }
+  #compare-heading .lp-rank-heading__benefit { display: inline-block; }
+
+  /* Use the existing tracked offer link in the reading flow until the page has a side gutter. */
+  body:has(.lp-campaign-banner__desktop) { padding-bottom: 0; }
+  html:has(.lp-campaign-banner__desktop) { scroll-padding-bottom: 16px; }
+  .lp-campaign-banner:has(.lp-campaign-banner__desktop) {
+    position: static;
+    width: max-content;
+    max-width: var(--aichi-content-width);
+    margin: 8px auto 32px;
+  }
+  .lp-campaign-banner__link:has(.lp-campaign-banner__desktop) {
+    aspect-ratio: auto;
+    border: 1px solid #075597;
+    border-radius: 10px;
+    background: #075b9d;
+    color: #fff;
+    box-shadow: 0 3px 12px #123b5824;
+  }
+  .lp-campaign-banner__link:has(.lp-campaign-banner__desktop)::after,
+  .lp-campaign-banner__link:has(.lp-campaign-banner__desktop) .lp-campaign-banner__art { display: none; }
+  .lp-campaign-banner__desktop {
+    display: grid;
+    gap: 2px;
+    padding: 10px 14px;
+    text-align: left;
+    line-height: 1.45;
+  }
+  .lp-campaign-banner__desktop > span { font-size: 13px; color: #fff1b6; }
+  .lp-campaign-banner__desktop strong { font-size: 15px; word-break: keep-all; }
+  .lp-campaign-banner__desktop strong::after { content: " ›"; }
+}
+
+@media (min-width: 1360px) {
+  .lp-campaign-banner:has(.lp-campaign-banner__desktop) {
+    position: fixed;
+    inset: auto 14px 16px auto;
+    width: clamp(152px, calc(50% - 31rem - 28px), 216px);
+    margin: 0;
+  }
+  .lp-campaign-banner__desktop { padding: 10px 11px; }
+}
