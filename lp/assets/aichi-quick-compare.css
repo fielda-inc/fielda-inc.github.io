@@ -100,5 +100,6 @@ body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin-top: 26px; f
 @media (max-width: 720px) {
   .lp-aichi-case-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
 }
-.lp-aichi-cases :is(h3,h4) { text-wrap: balance; }
+.lp-aichi-nowrap { white-space: nowrap; }
+.lp-aichi-cases :is(h3,h4) { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
 .lp-aichi-comparison-note p, .lp-aichi-provider-note, .lp-aichi-cases :is(p,dd) { text-wrap: pretty; }
