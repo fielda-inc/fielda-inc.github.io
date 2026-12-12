@@ -74,3 +74,31 @@ html[data-aichi-fv="b"] .lp-fv-visual .lp-photo-hero__heading {
 @media (max-width: 760px) and (max-height: 650px) {
   .lp-photo-hero--pricing:not(.lp-fv-past) ~ .lp-campaign-banner { position: static; }
 }
+
+.lp-aichi-comparison-note {
+  max-width: 42rem;
+  margin: 0 auto 24px;
+  padding-left: 16px;
+  border-left: 3px solid #bcdcf4;
+  line-height: 1.8;
+}
+.lp-aichi-comparison-note p { margin: 0 0 6px; }
+.lp-aichi-comparison-note a, .lp-aichi-cases a { color: #075b9d; text-underline-offset: .18em; }
+.rank-panel--secondary .lp-aichi-provider-note { margin: 14px 0 0; text-align: left; line-height: 1.8; }
+.lp-aichi-cases { margin-top: 32px; scroll-margin-top: 16px; }
+body.ranking-landing .lp-aichi-cases > h3 { font-size: clamp(1.25rem, 3vw, 1.55rem); }
+.lp-aichi-cases p { margin: 8px 0 14px; }
+.lp-aichi-case-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.lp-aichi-case-grid article { padding: 16px 18px; background: #f0f7fc; border-top: 3px solid #4582a9; border-radius: 4px; }
+body.ranking-landing .lp-aichi-case-grid h4 { font-size: 1.05rem; }
+.lp-aichi-case-price strong { color: #075b9d; font-size: 1.3rem; white-space: nowrap; }
+body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin-top: 26px; font-size: 1.15rem; }
+.lp-aichi-quote-questions { margin: 0; }
+.lp-aichi-quote-questions > div { padding: 12px 0; border-bottom: 1px solid #c9deec; }
+.lp-aichi-quote-questions dt { font-weight: 700; }
+.lp-aichi-quote-questions dd { margin: 4px 0 0; line-height: 1.8; }
+@media (max-width: 720px) {
+  .lp-aichi-case-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+}
+.lp-aichi-cases :is(h3,h4) { text-wrap: balance; }
+.lp-aichi-comparison-note p, .lp-aichi-provider-note, .lp-aichi-cases :is(p,dd) { text-wrap: pretty; }
