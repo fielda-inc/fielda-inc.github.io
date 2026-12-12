@@ -32,7 +32,7 @@ html[data-aichi-fv="b"] .lp-fv-visual .lp-photo-hero__heading {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  padding: 18px clamp(16px, 3vw, 28px) 16px;
+  padding: 18px 16px 16px;
   border-top: 1px solid #d8e8f1;
   background: #fff;
 }
@@ -43,6 +43,10 @@ html[data-aichi-fv="b"] .lp-fv-visual .lp-photo-hero__heading {
 .lp-hero-price__amount strong { font-size: clamp(2rem, 5vw, 2.65rem); font-variant-numeric: tabular-nums; }
 .lp-hero-price__amount small { font-size: .8rem; }
 .lp-hero-price__note { padding-top: 5px; font-size: .84rem; line-height: 1.5; }
+.lp-hero-price__note, .lp-hero-price .focus-button > span {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
 :root body.ranking-page.ranking-page--select .lp-hero-price .focus-button {
   width: 100%;
   min-height: 54px;
