@@ -76,40 +76,43 @@ html[data-aichi-fv="b"] .lp-fv-visual .lp-photo-hero__heading {
 }
 
 .lp-aichi-safety {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 27%);
-  grid-template-areas: "title photo" "body photo";
-  align-items: center;
-  gap: 8px 24px;
-  max-width: 48rem;
-  margin: 0 auto clamp(28px, 4vw, 44px);
-  padding: clamp(16px, 3vw, 26px);
-  background: #fbf6ed;
-  border-radius: 12px;
+  box-sizing: border-box;
+  max-width: 32rem;
+  margin: 0 auto 25px;
+  padding: 17px clamp(12px, 4vw, 20px) 6px;
+  border: 6px solid transparent;
+  border-radius: 13px;
+  background: linear-gradient(#fff, #fff) padding-box,
+    repeating-linear-gradient(-46deg, #272a26 0 8px, #ffd23c 8px 16px) border-box;
+  color: #304550;
+  font: 400 15px/1.65 -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   text-align: left;
 }
-body.ranking-landing .lp-aichi-safety h2 {
-  grid-area: title;
+.lp-aichi-safety__label {
+  display: inline-block;
   margin: 0;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #ffdb57;
+  color: #282820;
+  font-size: 13px;
+  font-weight: 750;
+}
+body.ranking-landing .lp-aichi-safety h2 {
+  margin: 9px 0 12px;
   padding: 0;
   border: 0;
   background: none;
-  color: #483623;
-  font-size: clamp(1.18rem, 2.4vw, 1.55rem);
-  line-height: 1.45;
+  color: #202722;
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 780;
+  letter-spacing: -.035em;
+  line-height: 1.37;
 }
-.lp-aichi-safety h2 span { display: inline-block; }
-.lp-aichi-safety__photo { grid-area: photo; width: 100%; margin: 0; }
-.lp-aichi-safety__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-}
-.lp-aichi-safety__body { grid-area: body; }
-.lp-aichi-safety__body p { margin: 0 0 6px; font-size: 1rem; line-height: 1.65; }
+.lp-aichi-safety h2 span { display: block; }
+.lp-aichi-safety__body p { margin: 0; font: inherit; }
+.lp-aichi-safety__body p + p { margin-top: 7px; }
 .lp-aichi-safety__body p, .lp-aichi-case p { word-break: keep-all; overflow-wrap: break-word; }
 .lp-aichi-safety__link, .lp-aichi-cases a {
   display: inline-flex;
@@ -119,16 +122,14 @@ body.ranking-landing .lp-aichi-safety h2 {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.lp-aichi-safety__link { font-weight: 700; }
-@media (max-width: 600px) {
-  .lp-aichi-safety {
-    grid-template-columns: minmax(0, 1fr) clamp(68px, 22vw, 104px);
-    grid-template-areas: "title photo" "body body";
-    gap: 12px 10px;
-    padding: 16px 16px 8px;
-  }
-  .lp-aichi-safety h2 span { display: block; }
+.lp-aichi-safety__link {
+  margin-top: 3px;
+  color: #075d9e;
+  font-weight: 700;
+  text-decoration: none;
 }
+.lp-aichi-safety__link span { text-decoration: underline; text-underline-offset: 4px; }
+.lp-aichi-safety__link::after { content: "›"; margin-left: 5px; }
 
 .rank-panel--secondary .lp-aichi-provider-note { margin: 14px 0 0; text-align: left; line-height: 1.8; }
 .lp-aichi-nowrap { white-space: nowrap; }
