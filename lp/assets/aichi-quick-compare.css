@@ -190,21 +190,35 @@ body.ranking-landing .lp-aichi-cases .lp-aichi-quote-title { margin: 14px 0 0; f
   }
   .lp-aichi-safety {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    grid-template-areas: "label explanation" "title explanation";
-    gap: 6px clamp(20px, 3vw, 42px);
+    gap: 0;
     max-width: none;
     margin-bottom: clamp(28px, 3vw, 40px);
-    padding: 18px clamp(20px, 3vw, 36px);
+    padding: 18px clamp(20px, 3vw, 36px) 20px;
   }
-  .lp-aichi-safety__label { grid-area: label; place-self: end start; }
+  .lp-aichi-safety__label { justify-self: start; }
   body.ranking-landing .lp-aichi-safety h2 {
-    grid-area: title;
-    align-self: start;
-    margin: 0;
-    font-size: clamp(23px, 2vw, 29px);
+    margin: 8px 0 14px;
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 800;
+    line-height: 1.32;
   }
-  .lp-aichi-safety__body { grid-area: explanation; align-self: center; }
+  .lp-aichi-safety h2 span { display: inline-block; }
+  .lp-aichi-safety h2 span:last-child {
+    background: linear-gradient(transparent 77%, #ffe68a 77%);
+  }
+  .lp-aichi-safety__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px clamp(16px, 2.5vw, 32px);
+    align-items: center;
+  }
+  .lp-aichi-safety__body p { grid-column: 1; }
+  .lp-aichi-safety__body p + p { margin-top: 0; }
+  .lp-aichi-safety__link {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-top: 0;
+  }
   .lp-aichi-safety__body p span { display: inline-block; max-width: 100%; }
   #s-compare { margin-bottom: 20px; }
   #compare-heading { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.45; }
