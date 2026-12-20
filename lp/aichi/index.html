@@ -2,6 +2,40 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<style>html[data-lp-pending] body { display: none !important }</style>
+<script>(function assign(experiment, productionHost) {
+  const root = document.documentElement;
+  root.dataset.aichiFv = 'a';
+  root.dataset.aichiLp = 'a';
+  if (!/^\/lp\/aichi(?:\/index\.html|\/)?$/.test(location.pathname)) return;
+  const preview = new URLSearchParams(location.search).get('rank_preview');
+  let variant = preview;
+  if (preview !== 'a' && preview !== 'b') {
+    if (location.hostname !== productionHost) return;
+    try {
+      variant = localStorage.getItem(experiment);
+      if (variant !== 'a' && variant !== 'b') {
+        variant = Math.random() < 0.5 ? 'a' : 'b';
+        localStorage.setItem(experiment, variant);
+        if (localStorage.getItem(experiment) !== variant) return;
+      }
+    } catch {
+      return; // Keep a readable control outside the experiment when storage is unavailable.
+    }
+    root.dataset.lpExperiment = experiment;
+  }
+  root.dataset.aichiLp = variant;
+  if (variant === 'b') {
+    root.setAttribute('data-lp-pending', '');
+    // A remains usable even if a partial response never includes the B template.
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!root.hasAttribute('data-lp-pending')) return;
+      root.removeAttribute('data-lp-pending');
+      root.dataset.aichiLp = 'a';
+      delete root.dataset.lpExperiment;
+    }, { once: true });
+  }
+})("aichi_lp_v1", "hajimete-tokusyuseisou.com");</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>愛知県の特殊清掃業者おすすめ3社｜費用・消臭保証を比較｜はじめての特殊清掃</title>
 <meta name="description" content="愛知県の特殊清掃業者3社を、料金・消臭保証・対応範囲で比較。1位のクリーンエステートは30日間の消臭保証を案内。依頼前の注意点、見積の確認事項、立会いなしの対応、作業後までの流れをこのページで確認し、各社の公式サイトへ進めます。">
@@ -24,6 +58,7 @@
 <link rel="stylesheet" href="/lp/assets/ranking-landing.css?v=20261119-guarantee-heading">
 <link rel="stylesheet" href="/lp/assets/landing-story.css?v=20261119-early-action">
 <link rel="stylesheet" href="/lp/assets/landing-campaign.css?v=20261118-readable-type">
+<link rel="stylesheet" href="/lp/assets/aichi-quick-compare.css?v=20261212-table">
 <link rel="stylesheet" href="/lp/assets/controls.css?v=20260924-pressable">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/lp/assets/icon-192.png" type="image/png" sizes="192x192">
@@ -31,12 +66,10 @@
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"部屋の中を見られていなくても相談できますか？","acceptedAnswer":{"@type":"Answer","text":"確認できていないことを、そのまま伝えて大丈夫です。住所・間取りなど、分かる範囲で相談できます。無理に入室して写真を用意する必要はありません。"}},{"@type":"Question","name":"見積をもらったら、契約しないといけませんか？","acceptedAnswer":{"@type":"Answer","text":"見積に納得してから、依頼を決められます。訪問前に見積・出張の費用を確認し、契約前に支払時期やキャンセルの条件も確かめましょう。"}},{"@type":"Question","name":"今日来てもらえますか？","acceptedAnswer":{"@type":"Answer","text":"当日の対応は、予約と現場の状況によります。24時間受付と、24時間の施工対応は別です。訪問できる日・作業開始日・完了予定を分けて確認してください。"}},{"@type":"Question","name":"清掃も、遺品整理もまとめて頼めますか？","acceptedAnswer":{"@type":"Answer","text":"クリーンエステートでは、まとめて相談できます。遺品整理・買取・リフォーム・不動産売却まで案内しています。必要な範囲を伝え、作業ごとの費用を確認します。"}},{"@type":"Question","name":"支払い方法・キャンセル料は？","acceptedAnswer":{"@type":"Answer","text":"現金・振込など、さまざまなお支払い方法に対応しています。お支払いの時期や、日程変更・キャンセルにかかる費用は、契約前にご確認ください。"}},{"@type":"Question","name":"ランキングの星は、口コミの点数ですか？","acceptedAnswer":{"@type":"Answer","text":"当サイトの編集部による評価です。利用者が投稿した口コミ点数ではありません。各社の公開情報をもとに、費用・保証・対応範囲などを整理しています。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"愛知県の特殊清掃業者 掲載3社","description":"掲載と順位は当サイトの基準で決めています。星は施工品質の測定値ではありません。","url":"https://hajimete-tokusyuseisou.com/lp/aichi/","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"株式会社クリーンエステート","url":"https://clean-estate.co.jp/"},{"@type":"ListItem","position":2,"name":"特殊清掃プログレス(株式会社プログレス 愛知店)","url":"https://www.tokusyuseisou-progress.com/aichi/"},{"@type":"ListItem","position":3,"name":"有限会社カスミサービス","url":"https://kasumi-ihin.jp/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"愛知県の特殊清掃業者おすすめ3社｜費用・消臭保証を比較","url":"https://hajimete-tokusyuseisou.com/lp/aichi/","inLanguage":"ja","dateModified":"2026-12-08","isPartOf":{"@type":"WebSite","name":"はじめての特殊清掃","url":"https://hajimete-tokusyuseisou.com"},"publisher":{"@type":"Organization","name":"はじめての特殊清掃","url":"https://hajimete-tokusyuseisou.com"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"愛知県の特殊清掃業者おすすめ3社｜費用・消臭保証を比較","url":"https://hajimete-tokusyuseisou.com/lp/aichi/","inLanguage":"ja","dateModified":"2026-12-20","isPartOf":{"@type":"WebSite","name":"はじめての特殊清掃","url":"https://hajimete-tokusyuseisou.com"},"publisher":{"@type":"Organization","name":"はじめての特殊清掃","url":"https://hajimete-tokusyuseisou.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"はじめての特殊清掃","url":"https://hajimete-tokusyuseisou.com","logo":"https://hajimete-tokusyuseisou.com/lp/assets/icon-512.png","legalName":"株式会社Fielda","email":"info@hajimete-tokusyuseisou.com","foundingDate":"2026-08","areaServed":["愛知県","岐阜県","三重県"]}</script>
-<link rel="stylesheet" href="/lp/assets/aichi-quick-compare.css?v=20261212-table">
-<script src="/lp/assets/aichi-fv-test.js?v=20261212-fv1" data-ga4="G-CD8SJFFCGS"></script>
-<script>if(location.hostname==='hajimete-tokusyuseisou.com'&&!['a','b'].includes(new URLSearchParams(location.search).get('rank_preview'))){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-CD8SJFFCGS';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-CD8SJFFCGS');}</script>
 
+<script>if(location.hostname==='hajimete-tokusyuseisou.com'&&!['a','b'].includes(new URLSearchParams(location.search).get('rank_preview'))){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-CD8SJFFCGS';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-CD8SJFFCGS');}</script>
 </head>
 <body class="ranking-page ranking-page--complete ranking-page--focus ranking-page--select ranking-landing ranking-landing--campaign" data-company-links="editorial">
 <a class="skip" href="#main">本文へ移動</a>
@@ -96,13 +129,13 @@
 <a class="lp-guarantee-feature__document" href="#lp-guarantee-document" aria-label="実際の消臭保証書を拡大して確認する"><img src="/lp/assets/companies/clean-estate-guarantee-20261007.webp" width="1323" height="1871" alt="クリーンエステートが公開する現在の消臭保証書" loading="lazy"><span>保証書を拡大 ＋</span></a>
 </div><p class="lp-guarantee-feature__promise">契約時に、保証書を発行。</p>
 </section>
-<p class="lp-guarantee-benefit"><strong>再脱臭は、施工した会社にそのまま頼めます。</strong><br>別の業者を探し直す手間がかかりません。</p>
+<p class="lp-guarantee-benefit" id="s-recommended-for"><strong>再脱臭は、施工した会社にそのまま頼めます。</strong><br>別の業者を探し直す手間がかかりません。</p>
 <p class="lp-guarantee-scope">施工完了から30日間、同社の消臭作業が対象。新たな原因による臭いなどは対象外です。</p>
 <details class="lp-guarantee-terms"><summary>保証の対象・条件を確認する</summary><p>臭いが戻ったと感じたら、施工完了から30日以内に電話・メールで連絡します。故意・過失、第三者の要因、建物の構造上の問題、施工後に生じたペット・喫煙・新たな汚染などは対象外。臭いの最終判定は同社規定によります。</p></details>
 <details class="lp-guarantee-terms lp-document" id="lp-guarantee-document"><summary>実際の保証書を拡大して確認する</summary><img src="/lp/assets/companies/clean-estate-guarantee-20261007.webp" alt="クリーンエステートの公開消臭保証書・拡大表示" width="1323" height="1871" loading="lazy"></details>
 <div class="lp-guarantee-action"><a data-rank-one-outbound class="focus-button" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-guarantee" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="rank-guarantee" aria-label="クリーンエステートの保証内容を見る（公式サイトを別タブで開きます）"><span>クリーンエステートの保証内容を見る</span></a><p>クリーンエステート公式サイトへ</p></div>
 <div class="lp-primary-support">
-<section class="lp-estimate-story" aria-labelledby="lp-estimate-title">
+<section class="lp-estimate-story" id="s-estimate-check" aria-labelledby="lp-estimate-title">
 <div class="lp-benefit-heading"><span aria-hidden="true">02</span><div><h3 id="lp-estimate-title">作業の前に、<br>見積で総額を確認。</h3></div></div>
 <ol class="lp-estimate-steps"><li><strong>総額を<br>確認</strong></li><li><strong>納得して<br>契約</strong></li><li><strong>合意後に<br>作業開始</strong></li></ol>
 <p class="lp-estimate-story__policy"><strong>見積後の追加料金なし。</strong><span>作業内容を変更するときは、事前に再見積。</span></p>
@@ -158,7 +191,7 @@
 <img src="/lp/assets/photos/clean-estate-room-inspection.webp" alt="室内の家財を確認し、書類に記録するスタッフ。クリーンエステート公式の現地確認写真" width="800" height="1067" loading="lazy" decoding="async">
 
 </figure><p>現地確認・出張見積は無料です。</p></div>
-<div class="lp-budget-prices"><h3>クリーンエステートの基本料金</h3><p class="lp-price-unit">税込・目安</p><dl><div><dt>1K・1DK</dt><dd><b>33,000</b><span>円〜</span></dd></div><div><dt>1LDK・2DK</dt><dd><b>77,000</b><span>円〜</span></dd></div><div><dt>2LDK・3DK</dt><dd><b>121,000</b><span>円〜</span></dd></div><div><dt>3LDK以上</dt><dd><b>165,000</b><span>円〜</span></dd></div></dl><p>汚染の範囲・家財の量・復旧工事の有無で総額が変わります。</p></div></div>
+<div class="lp-budget-prices" id="s-cost-details"><h3>クリーンエステートの基本料金</h3><p class="lp-price-unit">税込・目安</p><dl><div><dt>1K・1DK</dt><dd><b>33,000</b><span>円〜</span></dd></div><div><dt>1LDK・2DK</dt><dd><b>77,000</b><span>円〜</span></dd></div><div><dt>2LDK・3DK</dt><dd><b>121,000</b><span>円〜</span></dd></div><div><dt>3LDK以上</dt><dd><b>165,000</b><span>円〜</span></dd></div></dl><p>汚染の範囲・家財の量・復旧工事の有無で総額が変わります。</p></div></div>
 <section class="lp-aichi-cases" id="aichi-cost-cases" aria-labelledby="aichi-cases-title">
 <article class="lp-aichi-case"><h3 id="aichi-cases-title">岡崎市の施工例<wbr>｜集合住宅の床清掃</h3>
 <p class="lp-aichi-case-price">負担額 <strong>198,000円</strong>（税込）</p>
@@ -190,13 +223,12 @@
 </div></section>
 <section class="lp-story lp-questions" id="s-faq"><div class="wrap"><header class="lp-story-heading"><h2>よくある質問</h2></header>
 <div class="lp-faq-list"><details><summary><span class="lp-faq-q">Q</span><span><strong>部屋の中を見られていなくても相談できますか？</strong><span class="lp-faq-answer">確認できていないことを、そのまま伝えて大丈夫です。</span></span><span class="lp-faq-toggle" aria-hidden="true"></span></summary><div class="lp-faq-more">住所・間取りなど、分かる範囲で相談できます。無理に入室して写真を用意する必要はありません。</div></details><details><summary><span class="lp-faq-q">Q</span><span><strong>見積をもらったら、契約しないといけませんか？</strong><span class="lp-faq-answer">見積に納得してから、依頼を決められます。</span></span><span class="lp-faq-toggle" aria-hidden="true"></span></summary><div class="lp-faq-more">訪問前に見積・出張の費用を確認し、契約前に支払時期やキャンセルの条件も確かめましょう。</div></details><details><summary><span class="lp-faq-q">Q</span><span><strong>今日来てもらえますか？</strong><span class="lp-faq-answer">当日の対応は、予約と現場の状況によります。</span></span><span class="lp-faq-toggle" aria-hidden="true"></span></summary><div class="lp-faq-more">24時間受付と、24時間の施工対応は別です。訪問できる日・作業開始日・完了予定を分けて確認してください。</div></details><details><summary><span class="lp-faq-q">Q</span><span><strong>清掃も、遺品整理もまとめて頼めますか？</strong><span class="lp-faq-answer">クリーンエステートでは、まとめて相談できます。</span></span><span class="lp-faq-toggle" aria-hidden="true"></span></summary><div class="lp-faq-more">遺品整理・買取・リフォーム・不動産売却まで案内しています。必要な範囲を伝え、作業ごとの費用を確認します。</div></details><details><summary><span class="lp-faq-q">Q</span><span><strong>支払い方法・キャンセル料は？</strong><span class="lp-faq-answer">現金・振込など、さまざまなお支払い方法に対応しています。</span></span><span class="lp-faq-toggle" aria-hidden="true"></span></summary><div class="lp-faq-more">お支払いの時期や、日程変更・キャンセルにかかる費用は、契約前にご確認ください。</div></details><details><summary><span class="lp-faq-q">Q</span><span><strong>ランキングの星は、口コミの点数ですか？</strong><span class="lp-faq-answer">当サイトの編集部による評価です。</span></span><span class="lp-faq-toggle" aria-hidden="true"></span></summary><div class="lp-faq-more">利用者が投稿した口コミ点数ではありません。各社の公開情報をもとに、費用・保証・対応範囲などを整理しています。</div></details></div></div></section>
-<aside class="lp-story lp-story-closing"><div class="wrap">
+<aside class="lp-story lp-story-closing" id="s-contact"><div class="wrap">
 <header class="lp-story-heading"><h2>この部屋に必要な作業と費用を、<br><em>確かめてみませんか。</em></h2></header>
 <p>クリーンエステートの消臭対応と無料見積をご案内します。</p>
 <a class="focus-button" href="#lp-first-contact" data-ga="lp_ranking_click" data-cta="story"><span>1位の料金・割引特典を確認する</span></a>
 <a class="lp-closing__compare" href="#s-compare">もう一度、3社を比べる</a>
-</div></aside>
-<section class="lp-information wrap" aria-label="連絡先とプライバシーポリシー">
+</div></aside><section class="lp-information wrap" aria-label="連絡先とプライバシーポリシー">
 <details id="lp-operator"><summary>連絡先</summary><div class="lp-information__body"><dl>
 <div><dt>メール</dt><dd>info@hajimete-tokusyuseisou.com</dd></div></dl>
 </div></details>
@@ -240,15 +272,954 @@
 <p>本ポリシーを変更する場合は、本ページに改定内容を掲載します。法令上、ご本人への通知や同意が必要な場合は、適切に対応します。</p>
 <p class="lp-privacy-policy__updated">最終改定日：<time datetime="2026-11-28">2026年11月28日</time></p>
 </div>
-</div></details></section>
-<aside class="lp-campaign-banner" aria-label="1位の会社の公式サイト">
+</div></details></section><aside class="lp-campaign-banner" aria-label="1位の会社の公式サイト">
 <a class="lp-campaign-banner__link" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="campaign-sticky" data-rank-one-outbound aria-label="今ならお問い合わせで20%OFF。クリーンエステートの公式サイトへ（別タブで開きます）">
 <img class="lp-campaign-banner__art" src="/lp/assets/landing/campaign-banner-blue-20261116.webp" width="2172" height="724" alt="" decoding="async"><span class="lp-campaign-banner__desktop" aria-hidden="true" hidden><span>お問い合わせで20%OFF</span><strong>クリーンエステート<wbr>公式サイトへ</strong></span></a></aside>
 </main>
+
 <footer class="lp-footer"><div class="wrap">
 <nav aria-label="このページについて"><a href="#lp-operator">連絡先</a><a href="#lp-privacy">プライバシーポリシー</a></nav>
 <p>© はじめての特殊清掃</p></div></footer>
 
+<template id="aichi-comparison" data-title="愛知県の特殊清掃業者ランキング｜3社の料金・消臭保証・対応範囲を比較">
+<style>:root {
+  --ink: #102f4b;
+  --blue: #005eac;
+  --body: #314b5e;
+  --sub: #476379;
+  --rule: #d3e4ee;
+  --sky: #eff8fd;
+  --gutter: clamp(16px, 4.6vw, 44px);
+  --space: clamp(44px, 5.5vw, 76px);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.75;
+  color: var(--body);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, h4, p, figure, ul, ol, button {margin: 0}
+ul, ol {list-style: none; padding: 0}
+img {display: block; width: 100%; height: auto}
+h2, h3, h4 {color: var(--ink); line-height: 1.45; text-wrap: balance; font-weight: 750}
+h2 {font-size: clamp(22px, 2.5vw, 32px)}
+h3, h4 {font-size: clamp(17px, 1.8vw, 21px)}
+a {color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: .24em}
+button, summary {cursor: pointer; font: inherit; color: inherit}
+button {border: 0; padding: 0; background: transparent}
+button, a, summary {touch-action: manipulation}
+:focus-visible {outline: 3px solid #d67100; outline-offset: 3px}
+[id] {scroll-margin-top: 20px}
+.wrap {width: min(1080px, 100% - var(--gutter) * 2); margin-inline: auto}
+.u-sr, .skip:not(:focus) {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.title, #compare-heading {text-align: center; margin-bottom: clamp(22px, 2.6vw, 34px); letter-spacing: .02em}
+.title span {color: var(--blue); display: inline-block}
+.text-link, .head-link, .back, .button {
+  font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1.55; min-height: 44px; gap: .55em; text-wrap: balance;
+}
+.text-link::after, .head-link::after, .back::after, .button::after {
+  content: ''; display: inline-block; width: .49em; height: .49em; flex: none;
+  border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg);
+}
+.head-link::after, .jump::after {transform: translateY(-.1em) rotate(135deg)}
+.back::after {transform: translateY(.14em) rotate(-45deg)}
+.button {
+  display: flex; padding: 13px 35px; min-height: 56px; border-radius: 36px;
+  background: linear-gradient(#077bc9, #005ca7); color: white; text-decoration: none;
+  box-shadow: 0 4px 0 #00467e, 0 8px 14px #003a7017;
+  font-size: clamp(16px, 1.6vw, 18px); position: relative;
+}
+.button::after {position: absolute; right: 22px; width: .53em; height: .53em; border-width: 3px 3px 0 0}
+.button.outline {background: white; color: var(--blue); border: 1.5px solid; box-shadow: none; font-size: 16px; min-height: 50px}
+.button.outline::after {border-width: 2px 2px 0 0}
+@media (hover:hover) {
+  a:hover, summary:hover {color: #003e78}
+  .button:hover, .select-compare__official:hover, .head-link:hover {background: #004f90; color: white}
+  .certificate:hover img {box-shadow: 0 6px 22px #00478230}
+}
+
+.icon {width: 1.5em; height: 1.5em; flex: none; color: #076db8}
+.mast .wrap, .brand, .mast nav, footer nav, footer .wrap {display: flex; align-items: center}
+.mast .wrap, footer .wrap {justify-content: space-between}
+.mast .wrap {min-height: 72px; gap: 24px}
+.mast a {text-decoration: none}
+.brand {font-size: 19px; font-weight: 750; color: var(--ink); gap: 9px; letter-spacing: .015em}
+.brand img {width: 36px}
+.mast nav {margin-left: auto; gap: clamp(18px, 2.5vw, 38px)}
+.mast nav a {color: var(--body); font-size: 14px; font-weight: 650; padding-block: 12px}
+.mast nav a:hover {text-decoration: underline}
+.head-link {font-size: 14px; padding-inline: 18px; border-radius: 24px; background: var(--blue); color: white}
+.lead {background: linear-gradient(115deg, #e4f5ff, #f4fbff 58%, #e7f5fe); padding: 42px 0}
+.lead-inner {display: grid; grid-template-columns: 1.46fr 1fr; align-items: center; gap: clamp(26px, 3.4vw, 48px)}
+.hero {
+  container-type: inline-size; overflow: hidden; border-radius: 16px; color: #08294a;
+  background: white; box-shadow: 0 5px 24px #124a7510;
+}
+.hero-main {
+  position: relative; isolation: isolate; padding: 6cqi 0 5.5cqi 5cqi;
+  background: linear-gradient(115deg, #e3f6ff, #fff 53%, #e8f6ff);
+}
+/* Show the portrait between the original artwork's two text bands. */
+.portrait {
+  position: absolute; z-index: -1; inset: 4% 0 0; overflow: hidden;
+  mask-image: linear-gradient(transparent, black 6% 76%, #0009 92%, transparent),
+    linear-gradient(to right, transparent 32%, #0004 50%, black 69%);
+  mask-composite: intersect;
+}
+.portrait img {position: absolute; height: 249%; width: auto; top: -122.1%; left: 81%; transform: translateX(-50%)}
+.hero h1 {
+  font-weight: 900; font-size: 9.8cqi; line-height: 1.15; color: #071f42;
+  letter-spacing: -.045em; white-space: nowrap; -webkit-text-stroke: .025em;
+  text-shadow: 0 0 .18em white;
+}
+.hero-region {display: flex; align-items: center; margin-bottom: 2cqi; gap: 2.5cqi; font-size: .65em; letter-spacing: .02em}
+.edition {
+  color: #77500c; font-size: .63em; font-weight: 750; line-height: 1.7;
+  letter-spacing: .04em; border-block: 1.5px solid #cf9e37;
+}
+.hero-ranking {
+  display: block; width: fit-content; position: relative; font-size: 1.08em;
+  margin-top: .6cqi; color: #005db8; letter-spacing: .012em;
+}
+.hero-ranking::after {
+  content: ''; position: absolute; inset: auto 1% -7% 0; height: 20%; background: #ffcb32;
+  transform: rotate(-1.5deg); border-radius: 68% 40% 0 25%; z-index: -1;
+}
+.hero h1 strong {display: block; font-size: .835em; font-weight: 900; margin-top: 2.6cqi}
+.hero h1 b {color: #005db8; font: italic 900 1.82em/.88 Georgia,"Times New Roman",serif; margin-right: .065em; vertical-align: -.035em}
+.hero-copy {
+  margin-top: 3.7cqi; font-weight: 650; color: #183d5c;
+  line-height: 1.56; font-size: max(14px, 3.65cqi); text-shadow: 0 0 .35em white, 0 0 .5em white;
+}
+.pricing {color: var(--ink)}
+.pricing h2 {font-size: clamp(22px, 2vw, 27px); letter-spacing: .012em}
+.price-source {font-size: 14px; margin: 4px 0 13px; color: var(--sub)}
+table {border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums}
+.rates {background: white; overflow: hidden; border-radius: 10px; text-align: center; line-height: 1.3; box-shadow: 0 2px 8px #10334f0a}
+.rates thead {color: white; background: #124e7e; font-size: 14px}
+.rates th, .rates td {padding: 7px 4px}
+.rates th:first-child {width: 32%}
+.rates th:last-child {width: 26%}
+.rates tbody tr + tr > * {border-top: 1px solid #dfedf5}
+.rates tbody th {font-size: 15px}
+.estate-rates tbody td:last-child {font-size: 14px}
+.estate-rates tbody td:nth-child(2) {color: var(--blue); font-weight: 750; font-size: 14px; white-space: nowrap}
+.rates strong {font-size: 21px; margin-right: 1px; letter-spacing: .015em}
+.estimate-note {font-size: 14px; line-height: 1.6; margin: 10px 0 16px; color: var(--body); text-wrap: balance}
+.ranges {table-layout: fixed; border: 1px solid #d7e9f4}
+.ranges th:first-child {width: 29%}
+.ranges th:last-child {width: 35.5%}
+.ranges tbody tr > * {padding: 9px 1px}
+.ranges tbody th {font-size: 14px; font-weight: 600}
+.ranges tbody td {font-size: 16px; color: var(--blue); white-space: nowrap}
+.ranges tbody td + td {border-left: 1px solid #e1eef5}
+.source-note {margin-top: 9px; color: var(--sub); font-size: 13px}
+.source-note summary {display: flex; align-items: center; justify-content: center; min-height: 42px; gap: 6px}
+.source-note summary::after {content: '＋'; font-size: 16px}
+.source-note[open] summary::after {content: '−'}
+.source-note a {display: inline-block; padding: 4px 0 10px}
+
+.warning {
+  display: grid; grid-template-columns: .8fr 1.32fr; gap: 24px; align-items: center;
+  border: 6px solid transparent; border-radius: 14px;
+  background: linear-gradient(white, white) padding-box, repeating-linear-gradient(-45deg, #252924 0 8px, #ffd33d 8px 16px) border-box;
+  margin-top: clamp(24px, 3vw, 40px); padding: 22px clamp(22px, 3vw, 40px);
+}
+.warning-label {display: inline-block; padding: 2px 10px; color: #201f16; background: #ffdf58; border-radius: 3px; font-weight: bold; font-size: 14px}
+.warning h2 {color: #1d241f; font-size: clamp(24px, 2.4vw, 31px); font-weight: 800; margin-top: 9px}
+.warning-copy {font-size: 15px; line-height: 1.7}
+.warning-copy p span {display: inline-block}
+.warning-copy p + p {margin-top: 5px}
+.warning-copy .text-link {margin-top: 3px; font-size: 16px}
+.choose, .featured, .others, .compare-area, .consult, .faq {padding-block: var(--space)}
+.choose .title, #compare-heading {margin-bottom: 14px}
+.section-lead {max-width: 35em; margin: 0 auto 28px; text-wrap: balance; text-align: center}
+.compare-note {margin: 0 auto 24px; max-width: 46em; font-size: 15px}
+.compare-note strong {margin-right: .75em; color: var(--blue)}
+.points {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px}
+.points figure {margin-bottom: 18px}
+.points img {aspect-ratio: 1.95; object-fit: cover; border-radius: 10px}
+.points > div:last-child img {object-position: 50% 35%}
+.points h3 {display: flex; align-items: center; gap: .45em; margin-bottom: 7px; color: var(--blue)}
+.points h3::before {
+  content: ''; display: block; width: .64em; height: .34em; border: solid currentColor;
+  border-width: 0 0 3px 3px; transform: translateY(-.15em) rotate(-45deg); flex: none;
+}
+
+/* All three providers remain visible together on small screens. */
+.compare-area {background: var(--sky)}
+.select-compare, .basis {max-width: 944px}
+.select-compare__scrollbox {border-radius: 12px; overflow: clip; border: 1px solid #c2dcee}
+.select-compare__table {background: white; table-layout: fixed; text-align: center; line-height: 1.45}
+@media (min-height: 550px) {
+  .select-compare__table thead {position: sticky; top: 0; z-index: 1; background: white; box-shadow: 0 1px 0 var(--rule)}
+  .select-compare__official, .select-compare__band [id] {scroll-margin-top: 144px}
+}
+.select-compare__table tr > * + * {border-left: 1px solid var(--rule)}
+.select-compare__head {padding: 17px 6px; color: var(--ink)}
+.lp-rank-crown {width: 45px; display: inline-block; vertical-align: middle}
+.select-compare__rank {margin-left: 6px; font-size: 16px; vertical-align: middle}
+.rank-overview__logo img {object-fit: contain}
+.select-compare .rank-overview__logo img {height: 52px; width: 76%; max-width: 210px; margin: 10px auto 0}
+.select-compare__band {background: #d9ecf9; color: #123e60}
+.select-compare__band th {padding: 6px; font-size: 15px}
+.sym-cell {padding: 14px 6px}
+.sym {display: inline-block; vertical-align: middle; width: 25px; height: 25px; stroke: currentColor; stroke-width: 3; fill: none; color: #00789b}
+.sym--best {color: #0068bb}
+.sym--part {color: #846431}
+.sym__label {color: var(--ink); vertical-align: middle; font-size: 17px; margin-left: 6px}
+.sym__sub {display: block; margin-top: 3px; font-size: 14px}
+.select-compare__links td {padding: 16px 10px}
+.select-compare__official {display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 14px; line-height: 1.45; border: 1px solid var(--blue); background: white; border-radius: 24px; text-decoration: none; font-size: 15px; font-weight: 700}
+.select-compare__links .select-compare__official:hover {background: var(--blue); color: white}
+.sym-legend, .sym-legend li {display: flex; align-items: center; gap: 6px}
+.sym-legend {margin: 16px 0 10px; column-gap: 22px; flex-wrap: wrap; font-size: 13px}
+.sym-legend .sym {height: 18px; width: 18px}
+.basis {font-size: 14px}
+.basis summary {display: flex; width: fit-content; align-items: center; gap: .6em; color: var(--blue); min-height: 44px; font-weight: 700}
+.basis summary::after {content: '＋'}
+.basis details[open] summary::after {content: '−'}
+.basis details p {max-width: 54em; margin-bottom: 8px}
+
+.brand-line, .ranking {display: flex; align-items: center}
+.brand-line {gap: 26px; margin-bottom: 25px; justify-content: space-between}
+.brand-line .rank-overview__logo img {height: 75px; width: min(365px, 40vw)}
+.ranking {gap: 12px}
+.ranking h2 {font-size: 32px}
+.ranking .lp-rank-crown {width: 72px}
+.ranking h2, .ranking h3 {white-space: nowrap}
+.featured {max-width: 944px}
+.verdict {margin-bottom: 25px; font-size: 17px; line-height: 1.85; text-align: center; text-wrap: balance}
+.verdict strong {color: var(--ink); background: linear-gradient(transparent 70%, #fff1a1 70%)}
+.guarantee {border-radius: 18px; background: linear-gradient(127deg, #eff9ff, #d8f0ff); padding: 32px 7%; display: grid; grid-template-columns: 1.65fr 1fr; align-items: center; gap: 5%}
+.kicker {font-size: clamp(19px, 2vw, 23px); font-weight: bold; color: var(--ink)}
+.guarantee h3 {color: var(--blue); font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; margin-bottom: 12px}
+.guarantee h3 strong {font-size: 1.95em; letter-spacing: -.045em; margin-right: .08em}
+.guarantee p strong {color: var(--blue)}
+.warranty-note {margin-top: 10px; font-size: 14px; color: var(--sub); text-align: left}
+.guarantee .button {margin: 24px 0 6px; max-width: 370px}
+.certificate {width: min(100%, 195px); justify-self: center; color: var(--blue); align-self: center; font-weight: 700; font-size: 14px}
+.certificate img {box-shadow: 0 3px 14px #0045761a; margin-bottom: 10px}
+.certificate span {text-decoration: underline; text-underline-offset: 4px}
+.treatment {margin: 36px auto 18px; text-align: center}
+.treatment h3 {font-size: clamp(21px, 2.25vw, 28px)}
+.treatment h3 span {color: var(--blue); display: inline-block}
+.treatment > div {display: grid; grid-template-columns: 1fr 1fr; text-align: left; margin: 22px auto 8px}
+.treatment > div > div {padding-inline: 7%}
+.treatment > div > div + div {border-left: 1px solid var(--rule)}
+.treatment h4 {display: flex; gap: 8px; align-items: center; font-size: 18px}
+.treatment p {font-size: 15px; margin-top: 8px}
+.treatment a {font-size: 15px}
+.estate-info {display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; margin-top: 36px}
+.estate-info, .remote, .remote-intro, .featured a {scroll-margin-top: 105px}
+.estate-info > div > h3 {border-left: 5px solid #0673bc; padding-left: .6em; margin-bottom: 16px; font-size: 21px}
+.estate-info .estimate-note {margin-bottom: 15px}
+.estate-info .outline {border-radius: 10px}
+.estate-rates {border: 1px solid var(--rule)}
+.features {display: grid; gap: 22px}
+.features h3 {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: clamp(17px, 2vw, 20px);
+  font-weight: 800; background: #e8f5ff; border-radius: 8px;
+}
+.features p {margin: 10px 8px 0; line-height: 1.7}
+.features .text-link {font-size: 15px; margin-left: 8px}
+dialog {border: 0; padding: 0; width: min(680px, 96%); max-height: 92dvh; border-radius: 8px}
+dialog::backdrop {background: #0c213dd4}
+dialog form {text-align: right; top: 0; position: sticky; background: #eff8fd}
+dialog button {padding: 8px 18px; font-weight: 700; color: var(--blue)}
+body:has(dialog[open]) {overflow: hidden}
+
+.remote {
+  display: grid; grid-template-columns: .9fr 1.1fr; column-gap: 6%; align-items: center;
+  margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 40px;
+}
+.handover {grid-column: 1 / -1; margin-bottom: 24px; font-size: 15px}
+.handover strong {display: block; font-size: 20px; color: var(--ink); margin-bottom: 6px}
+.eyebrow {color: var(--blue); font-size: 14px; font-weight: 700; margin-bottom: 7px}
+.remote h3 {font-size: clamp(23px, 2.55vw, 30px)}
+.remote h3 span {color: var(--blue)}
+.remote img {margin-top: 20px; border-radius: 12px; aspect-ratio: 2.15; object-fit: cover}
+.steps {counter-reset: flow}
+.steps li {position: relative; counter-increment: flow; padding-left: 48px}
+.steps li + li {padding-top: 21px}
+.steps li::before {
+  content: counter(flow); display: grid; place-items: center; position: absolute; left: 0;
+  width: 32px; height: 32px; border-radius: 50%; color: white; background: #096bad;
+  font-size: 17px; font-weight: bold; font-variant-numeric: tabular-nums;
+}
+.steps li:not(:last-child)::after {content: ''; position: absolute; left: 15px; top: 34px; bottom: -19px; border-left: 2px dotted #8ec7ec}
+.steps li + li:not(:last-child)::after {top: 55px}
+.steps h4 {font-size: 18px; line-height: 1.65}
+.steps p {font-size: 15px; margin-top: 4px}
+.remote .text-link {font-size: 15px; margin: 8px 0 0 48px}
+.estate-care {display: grid; grid-template-columns: 1fr 1fr; gap: 5%; background: var(--sky); padding: 25px; margin-top: 32px; border-radius: 12px}
+.estate-care h3 {color: var(--blue); margin-bottom: 8px}
+.estate-contact {text-align: center; margin: 32px auto 0; color: var(--ink); font-weight: bold}
+.estate-contact .button, .consult .button {max-width: 438px; margin: 10px auto 14px}
+.estate-contact small {font-size: 14px; color: var(--sub); font-weight: 500}
+.others {max-width: 944px; border-top: 1px solid var(--rule)}
+.alternatives {display: grid; grid-template-columns: 1fr 1fr; gap: 24px}
+.alternatives article {display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--rule); border-radius: 14px}
+.alternatives .ranking {gap: 7px}
+.alternatives .ranking img {width: 48px}
+.alternatives .brand-line {margin-bottom: 18px; gap: 12px}
+.alternatives .brand-line .rank-overview__logo img {width: min(22vw, 190px); height: 60px; object-position: right}
+.alternatives h4 {font-size: 18px}
+.alternatives p {margin: 10px 0 20px}
+.alternatives .ask {background: #f2f8fc; padding: 14px 16px; margin: auto 0 20px; font-size: 15px; border-radius: 8px}
+.ask strong {color: var(--blue); display: block; margin-bottom: 4px; font-size: 14px}
+.alternatives .button {margin-top: auto}
+.consult {background: var(--sky)}
+.consult .wrap {max-width: 944px}
+.consult-body {display: grid; grid-template-columns: 1fr 1.12fr; gap: 5%; align-items: start}
+.consult fieldset {margin: 20px 0 0; padding: 0; border: 0; min-width: 0}
+.consult fieldset:not([hidden]) {display: grid; grid-template-columns: 1fr 1fr; gap: 10px}
+.consult legend {padding: 0; margin-bottom: 10px; font-weight: 700; color: var(--ink); font-size: 18px}
+.consult legend small {margin-left: 10px; font-size: 13px; font-weight: 500; color: var(--sub)}
+.consult label {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; background: white;
+  border: 1px solid #b8d4e8; border-radius: 7px; cursor: pointer;
+  min-height: 48px; color: var(--ink); font-size: 15px; font-weight: 650;
+}
+.consult input {margin: 0; width: 18px; height: 18px; flex: none; accent-color: var(--blue); cursor: pointer}
+.consult label:has(:checked) {color: #00529e; background: #e1f2ff; border-color: #006fc8}
+.sample {
+  padding: 22px 24px; position: relative; background: white; border-left: 4px solid #1c80c7;
+  box-shadow: 0 4px 16px #10344b0c;
+}
+.sample h3 {font-size: 18px}
+#message {margin-top: 10px; white-space: pre-line; line-height: 1.85; user-select: text}
+.copy-actions:not([hidden]) {display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px}
+.copy-actions button {display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--blue); font-weight: bold; padding: 7px 13px; font-size: 15px; border: 1px solid; border-radius: 7px}
+.copy-actions button:hover {background: var(--sky)}
+.copy-actions .icon {width: 18px; height: 18px}
+.copy-actions [role=status] {font-size: 13px; color: #185f4e}
+.consult .button {margin-block: 30px 4px}
+.faq {max-width: 800px}
+summary::-webkit-details-marker {display: none}
+.faq details {border-bottom: 1px solid var(--rule)}
+.faq summary {font-weight: bold; display: flex; gap: 14px; align-items: center; padding: 16px 2px; color: var(--ink); line-height: 1.55; font-size: 17px}
+.faq summary::before, .faq summary::after {font-size: 22px; color: var(--blue)}
+.faq summary::before {content: 'Q'}
+.faq summary::after {content: '＋'; margin-left: auto}
+.faq details[open] summary::after {content: '−'}
+.faq details > div {padding: 0 26px 18px 34px; font-size: 15px}
+.back {display: flex; width: fit-content; margin: 24px auto 0; font-size: 15px}
+.promotion {position: sticky; z-index: 2; top: 0; padding: 9px 0 13px; margin: 14px auto 0; background: white}
+.promotion-link {
+  display: flex; justify-content: center; align-items: center; gap: clamp(9px, 2.8vw, 24px);
+  width: min(100%, 570px); margin: 0 auto; padding: 10px; border-radius: 15px;
+  line-height: 1.4; font-size: clamp(14px, 4.25vw, 19px); font-weight: 800; text-decoration: none;
+  color: #092e53; background: linear-gradient(#ffe67c, #ffcb36); border: 1px solid #e6a625;
+  box-shadow: inset 0 2px 0 #fff5b5, 0 4px 0 #c98007, 0 7px 12px #522c001c;
+}
+.promotion-link strong {font: 900 1.78em/1 Arial,sans-serif; letter-spacing: -.055em}
+.promotion-link strong span {font-size: .76em; margin-inline: .045em}
+.promotion-link > span:not(.arrow) {padding-left: clamp(9px, 2.8vw, 24px); border-left: 1px solid #71540e60}
+.promotion-link small {display: block; font-weight: 650; font-size: max(12px,.76em); margin-bottom: 1px}
+.promotion-link .arrow {display: grid; place-items: center; background: #0a345a; color: white; border-radius: 50%; width: 1.6em; height: 1.6em; flex: none}
+.promotion-link .arrow::before {content: ''; width: .38em; height: .38em; border: solid currentColor; border-width: .16em .16em 0 0; transform: translateX(-.07em) rotate(45deg)}
+.promotion-link:hover {background: #ffcf38; color: #092e53}
+.promotion-link:active {transform: translateY(3px); box-shadow: 0 1px 0 #c98007}
+@media (max-height: 460px) {
+  .promotion {position: relative}
+}
+footer {padding: 22px 0; font-size: 14px}
+footer .wrap {flex-wrap: wrap; gap: 14px}
+footer nav {gap: 18px}
+
+@media (max-width: 999px) {
+  .lead-inner {grid-template-columns: 1.28fr 1fr; gap: 24px}
+  .mast .wrap {gap: 18px}
+  .mast nav {gap: 18px}
+  .head-link {display: none}
+  .warning {grid-template-columns: .85fr 1.3fr; gap: 18px}
+  .warning h2 {font-size: clamp(21px, 2.7vw, 25px)}
+  .ranges tbody td {font-size: 14px}
+  .ranges tbody th {font-size: 13px}
+  .select-compare__rank {font-size: 14px}
+  .points {gap: 18px}
+  .consult-body {gap: 3%; grid-template-columns: 1fr 1fr}
+  .consult label {gap: 6px; font-size: 14px; padding-inline: 7px}
+  .remote {column-gap: 4%}
+  .guarantee {padding-inline: 5%}
+}
+@media (max-width: 849px) {
+  .mast {display: none}
+  .lead {padding: 0}
+  .lead-inner {display: block; max-width: 580px; width: 100%}
+  .hero {border-radius: 0; box-shadow: none}
+  .hero-main {padding-block: 7.5cqi 6.5cqi}
+  .portrait {inset-block: 7% 6%}
+  .hero-region {margin-bottom: 2.6cqi}
+  .hero-copy {margin-top: 4.5cqi; font-size: max(14px, 4.1cqi)}
+  .pricing {padding: 22px var(--gutter) 10px}
+  .pricing h2, .price-source {text-align: center}
+  .warning {display: block; max-width: 540px; padding: 18px 20px 10px}
+  .warning h2 {font-size: clamp(22px, 5.6vw, 27px); margin-bottom: 14px}
+  .warning-copy p + p {margin-top: 8px}
+  .warning-copy .text-link {margin-top: 7px; font-size: 15px}
+  .points {gap: 16px}
+  .points img {aspect-ratio: 1.45}
+  .points h3, .alternatives h4 {font-size: 17px}
+  .rates th, .rates td {padding-inline: 2px}
+  .estate-rates thead {font-size: 13px}
+  .estate-rates strong {font-size: 18px}
+  .ranges tbody td {font-size: clamp(13px, 4vw, 17px)}
+  .ranges tbody th {font-size: clamp(12px, 3.55vw, 15px)}
+  .points p, .features p, .alternatives p, .estate-care p, .consult-body, .section-lead {font-size: 15px}
+  .select-compare__official {padding-inline: 10px}
+  .ranking .lp-rank-crown {width: 54px}
+  .ranking h2 {font-size: 26px}
+  .alternatives {gap: 16px}
+  .alternatives article {padding: 18px}
+  .alternatives .button {font-size: 15px; padding-inline: 20px}
+  .alternatives .button::after {right: 14px}
+  .consult-body {grid-template-columns: 1fr; gap: 20px; max-width: 540px; margin-inline: auto}
+  .remote .text-link {font-size: 14px; margin-left: 0}
+  .steps h4 {font-size: 16px}
+  .steps p {font-size: 14px}
+  .steps li {padding-left: 42px}
+  .steps li::before {width: 29px; height: 29px; font-size: 15px}
+  .steps li:not(:last-child)::after {left: 14px}
+}
+@media (max-width: 719px) {
+  .wrap:not(.select-compare,.lead-inner) {max-width: 540px}
+  .warning-label {font-size: 13px}
+  .section-lead {text-align: left; margin-bottom: 22px; text-wrap: wrap}
+  .compare-note {padding-inline: 8px; font-size: 14px; margin-bottom: 16px}
+  .compare-note strong {display: block; margin-bottom: 3px}
+  .price-source {font-size: 13px}
+  .estate-rates tbody th {font-size: 14px}
+  .estate-rates tbody td:last-child, .rates thead {font-size: 13px}
+  .estate-rates strong {font-size: 20px}
+  .ranges tbody tr > * {padding-block: 8px}
+  .button {min-height: 52px; padding-inline: 27px}
+  .button::after {right: 18px}
+  .points {grid-template-columns: 1fr; gap: 20px}
+  .points > div {display: grid; grid-template-columns: 29% 1fr; gap: 14px; align-items: center}
+  .points figure {margin-bottom: 0}
+  .points img {aspect-ratio: 1; border-radius: 8px}
+  .points p {font-size: 14px; line-height: 1.65}
+  .points h3 {margin-bottom: 5px; font-size: 16px}
+  .points h3::before {border-width: 0 0 2px 2px}
+  .select-compare {width: calc(100% - 20px); max-width: 540px}
+  .select-compare__head {padding: 10px 2px}
+  @media (min-height: 550px) {
+    .select-compare__band [id] {scroll-margin-top: 112px}
+  }
+  .select-compare__rank {font-size: 12px; display: block; margin-left: 0}
+  .select-compare .lp-rank-crown {width: 36px}
+  .select-compare .rank-overview__logo img {height: 35px; width: 96%; margin-top: 4px}
+  .select-compare__band th {font-size: 14px; padding: 5px}
+  .sym-cell {padding: 9px 2px; vertical-align: top}
+  .sym-cell .sym {width: 22px; height: 22px; display: block; margin: 0 auto 3px}
+  .sym__label {font-size: clamp(13px, 3.6vw, 16px); margin-left: 0; display: block}
+  .sym__sub {white-space: pre-line; font-size: 12px; margin-top: 2px; line-height: 1.5}
+  .select-compare__links td {padding: 6px 2px}
+  .select-compare__official {border-radius: 8px; width: 100%; font-size: 13px; gap: 0; padding: 3px 1px}
+  .select-compare__official span {display: none}
+  .sym-legend {font-size: 12px; column-gap: 10px; padding-inline: 6px; row-gap: 2px}
+  .sym-legend li {gap: 4px}
+  .sym-legend .sym {width: 15px; height: 15px}
+  .basis {font-size: 13px}
+  .featured .brand-line {flex-direction: column; align-items: center; margin-bottom: 18px; gap: 10px}
+  .featured .brand-line .rank-overview__logo img {width: min(78vw, 320px); height: auto}
+  .ranking h2 {font-size: 23px}
+  .ranking .lp-rank-crown {width: 48px}
+  .guarantee {display: flex; flex-direction: column; padding: 22px 16px 10px; gap: 18px; border-radius: 12px; text-align: center}
+  .guarantee h3 {font-size: clamp(25px, 6.9vw, 32px)}
+  .guarantee h3 + p {font-size: 15px; text-align: left}
+  .guarantee .button {margin: 18px auto 6px; font-size: 15px}
+  .certificate {display: flex; align-items: center; gap: 14px; width: auto; padding: 3px 10px 10px}
+  .certificate img {width: 54px; margin-bottom: 0}
+  .verdict {font-size: 15px; margin-bottom: 16px; text-align: left}
+  .treatment {margin: 28px auto 12px}
+  .treatment h3 span {display: block}
+  .treatment > div {grid-template-columns: 1fr; gap: 16px; margin-top: 16px}
+  .treatment > div > div {padding: 0}
+  .treatment > div > div + div {border-left: 0}
+  .treatment h4 {font-size: 17px}
+  .treatment p {font-size: 14px; margin: 4px 0 0 34px}
+  .treatment a {font-size: 14px}
+  .estate-info {display: block; margin-top: 24px}
+  .estate-info > div > h3 {margin-bottom: 12px}
+  .features {gap: 16px; margin-top: 30px}
+  .features h3 {font-size: clamp(17px, 4.7vw, 19px)}
+  .promotion {margin-top: 12px}
+  .estate-info .button {font-size: 15px}
+  .features .text-link {font-size: 14px}
+  .remote {display: block; padding-top: 28px; margin-top: 26px}
+  .remote-intro {display: grid; grid-template-columns: 1fr 28%; column-gap: 6px; align-items: center; margin-bottom: 22px}
+  .eyebrow {grid-column: 1 / -1; font-size: 13px}
+  .remote h3 {font-size: clamp(18px,5.6vw,24px)}
+  .remote img {margin: 0; aspect-ratio: 1.1; border-radius: 8px}
+  .remote .text-link {margin-left: 42px}
+  .estate-care {grid-template-columns: 1fr; padding: 18px; gap: 18px; margin-top: 18px}
+  .estate-care h3 {font-size: 17px; margin-bottom: 4px}
+  .estate-care div + div {padding-top: 18px; border-top: 1px solid var(--rule)}
+  .estate-contact .button, .consult .button {font-size: clamp(14px,4vw,16px); padding-inline: 22px}
+  .estate-contact .button::after, .consult .button::after {right: 13px}
+  .sample {padding: 16px}
+  .sample h3 {font-size: 16px}
+  .consult .title span {display: block}
+  .alternatives {grid-template-columns: minmax(0, 1fr)}
+  .alternatives .brand-line .rank-overview__logo img {width: 44vw; max-width: 190px; height: 54px}
+  .alternatives .brand-line {margin-bottom: 14px}
+  .faq summary {font-size: 16px; gap: 10px}
+  .faq summary::after, .faq summary::before {font-size: 19px}
+  .faq details > div {padding: 0 5px 14px 26px}
+  footer .wrap {justify-content: center; font-size: 13px}
+}
+@media (max-width: 374px) {
+  .pricing {padding-inline: 12px}
+  .estimate-note {font-size: 13px}
+  .pricing h2, .title, #compare-heading {font-size: 20px}
+  .estate-rates tbody th {font-size: 13px}
+  .rates strong {font-size: 18px}
+  .estate-rates tbody td:nth-child(2), .rates thead {font-size: 12px}
+  .warning {padding-inline: 14px}
+  .warning-copy {font-size: 14px}
+  .warning-copy p span {display: inline}
+  .warning h2 {font-size: 21px}
+  .warning-copy .text-link {font-size: 14px}
+  .points > div {grid-template-columns: 26% 1fr; gap: 10px}
+  .points h3 {font-size: 15px}
+  .select-compare__rank {font-size: 11px}
+  .select-compare__official {font-size: 12px}
+  .button, .guarantee .button, .alternatives .button {font-size: 14px; padding-inline: 20px}
+  .button::after {right: 12px; border-width: 2px 2px 0 0}
+  .kicker {font-size: 17px}
+  .guarantee h3 {font-size: 23px}
+  .consult label {font-size: 13px; padding-inline: 6px}
+  .consult input {height: 16px; width: 16px}
+  .consult fieldset:not([hidden]) {gap: 7px}
+  .estate-contact .button, .consult .button {padding-inline: 16px}
+  .remote .text-link {margin-left: 0}
+  .promotion-link {gap: 7px; padding-inline: 5px; font-size: clamp(13px,4.15vw,15px)}
+  .promotion-link > span:not(.arrow) {padding-left: 7px}
+  .features h3 {font-size: 16px; padding-inline: 10px}
+  .features p {font-size: 14px; margin-inline: 5px}
+  .alternatives .ranking .lp-rank-crown {width: 38px}
+  .alternatives .brand-line .rank-overview__logo img {width: 42vw}
+  .estate-info .button {font-size: 14px}
+}
+</style>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="mast"><div class="wrap">
+  <a class="brand" href="#top"><img src="/assets/icon-96.png" width="36" height="36" alt="">はじめての特殊清掃</a>
+  <nav aria-label="ページ内メニュー"><a href="#s-market">料金の目安</a><a href="#s-compare">3社の比較表</a><a href="#s-consult">相談の準備</a><a href="#s-faq">よくある質問</a></nav>
+  <a class="head-link" href="#lp-first-contact">3社の公式サイト一覧</a></div></header>
+  <main id="main">
+  <div class="lead"><div class="wrap lead-inner">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="portrait"><img src="/assets/landing/aichi-ranking-photo-mobile-20261116.webp" width="1024" height="1536" alt="" fetchpriority="high"></div>
+        <h1>
+          <span class="hero-region"><span class="edition">2026年版</span>愛知県の</span>
+          特殊清掃業者
+          <span class="hero-ranking">ランキング</span>
+          <strong><b>3</b>社を徹底比較</strong>
+        </h1>
+        <p class="hero-copy">清掃料金に含まれる作業から、<br>臭いが戻ったときの保証まで。</p>
+      </div>
+    </div>
+    <section id="s-market" class="pricing" aria-labelledby="price-title">
+      <h2 id="price-title">特殊清掃はいくらかかる？</h2>
+      <p class="price-source">全国22社の公開料金から見た、間取り別の目安</p>
+      <table class="rates ranges"><caption class="u-sr">特殊清掃のみと遺品整理も含む場合の費用の目安</caption>
+        <thead><tr><th scope="col">間取り</th><th scope="col">特殊清掃のみ</th><th scope="col">遺品整理込み</th></tr></thead>
+        <tbody><tr><th scope="row">1R・1K</th><td><b>5万〜15万円</b></td><td><b>9万〜18万円</b></td></tr><tr><th scope="row">1DK・1LDK</th><td><b>8万〜25万円</b></td><td><b>11万〜30万円</b></td></tr><tr><th scope="row">2DK・2LDK</th><td><b>12万〜35万円</b></td><td><b>15万〜40万円</b></td></tr><tr><th scope="row">3DK・3LDK</th><td><b>18万〜50万円</b></td><td><b>21万〜60万円</b></td></tr><tr><th scope="row">4LDK以上<br>戸建て</th><td><b>25万〜60万円</b></td><td><b>28万〜70万円</b></td></tr></tbody>
+      </table>
+      <p class="estimate-note">汚れの範囲や家財の量で総額は変わります。</p>
+      <a href="#s-compare" class="button jump">愛知の業者3社を比較する</a>
+      <details class="source-note"><summary>費用目安の算出方法</summary>
+        <p>全国22社の公開料金を、間取りと遺品整理の有無で分け、複数社の金額が重なる範囲を掲載しています。床材の撤去や修復が必要な場合は、目安を超えることがあります。</p>
+        <a href="https://hajimete-tokusyuseisou.com/situation/hiyou/" target="_blank" rel="noopener">当サイトの費用調査と作業別の内訳</a>
+      </details>
+    </section>
+  </div></div>
+<section id="s-diy" class="wrap warning" aria-labelledby="warning-title">
+    <div><span class="warning-label">血液・体液への接触に注意</span>
+    <h2 id="warning-title">特殊清掃はご自身で<br>始めないでください</h2></div>
+    <div class="warning-copy"><p>血液や体液が傷口や目・口に触れると、<span>感染のおそれがあります。</span></p>
+    <p>専門業者は防護具を着け、<span>床に染みた汚れを取り除き、脱臭します。</span></p>
+    <a class="text-link" href="#s-consult">入室前に使える相談文を見る</a></div>
+  </section>
+  <section id="s-choose" class="wrap choose" aria-labelledby="choose-title">
+    <h2 id="choose-title" class="title">見積もりには、<span>どこまで含める？</span></h2>
+    <p class="section-lead">同じ間取りでも、家財の量や補修の有無で費用は変わります。各社に同じ条件で見積もりを頼みましょう。</p>
+    <div id="lp-services" class="points"><div>
+      <figure class="ph">
+<img src="/assets/photos/jikka-mado.jpg" alt="レースカーテン越しに庭の緑が見える和室の窓辺" width="1200" height="675" loading="lazy" decoding="async">
+
+</figure><div><h3>汚れや臭いが気になる</h3><p>清掃する部屋と、消臭が必要な部屋を伝え、消臭費も含めた総額を聞きましょう。</p></div></div><div>
+      <figure class="ph">
+<img src="/assets/photos/danball.jpg" alt="段ボール箱を開ける手元" width="1200" height="800" loading="lazy" decoding="async">
+
+</figure><div><h3>家財が残っている</h3><p>残したい物を先に伝えます。搬出・処分にかかる費用と、買取で差し引く額は分けて確認しましょう。</p></div></div><div>
+      <figure class="ph">
+<img src="/assets/photos/kenzan.jpg" alt="机に広げた書類と電卓、ルーペ" width="1200" height="900" loading="lazy" decoding="async">
+
+</figure><div><h3>賃貸の退去日が近い</h3><p>管理会社に床や壁をどこまで直すか聞いてから、補修費と引き渡せる日を業者に確認します。</p></div></div>
+    </div>
+  </section>
+<div class="compare-area">
+    <section class="select-compare wrap" id="s-compare" aria-labelledby="compare-heading">
+<div class="select-section-title" id="s-intro"><h2 id="compare-heading"><span id="s-criteria">愛知の特殊清掃業者3社を比較</span></h2></div><p class="compare-note"><strong>公開料金の見方</strong>クリーンエステートは間取り別の基本料金、プログレスは消臭・消毒の作業料金です。カスミサービスは現地確認後に総額が分かります。</p>
+
+<div class="select-compare__scrollbox" role="region" aria-label="愛知の3社の比較表"><table class="select-compare__table select-compare__table--sym" style="--comparison-columns:3"><caption class="u-sr">愛知の3社の保証・料金・作業内容・立会い条件</caption><thead><tr><th scope="col" class="select-compare__head select-compare__first"><img class="lp-rank-crown lp-rank-crown--1" src="/assets/landing/crown-balanced-1-20261116.webp" width="384" height="384" alt="1位" loading="lazy" decoding="async"><span class="select-compare__rank">第1位</span><div class="rank-overview__logo"><img src="/assets/companies/clean-estate.webp" alt="株式会社クリーンエステートの公式ロゴ" width="1245" height="247" loading="lazy" decoding="async"></div></th><th scope="col" class="select-compare__head"><img class="lp-rank-crown lp-rank-crown--2" src="/assets/landing/crown-balanced-2-20261116.webp" width="384" height="384" alt="2位" loading="lazy" decoding="async"><span class="select-compare__rank">第2位</span><div class="rank-overview__logo"><img src="/assets/companies/progress.png" alt="特殊清掃プログレス(株式会社プログレス 愛知店)の公式ロゴ" width="370" height="53" loading="lazy" decoding="async"></div></th><th scope="col" class="select-compare__head"><img class="lp-rank-crown lp-rank-crown--3" src="/assets/landing/crown-balanced-3-20261116.webp" width="384" height="384" alt="3位" loading="lazy" decoding="async"><span class="select-compare__rank">第3位</span><div class="rank-overview__logo"><img src="/assets/companies/kasumi-service.png" alt="有限会社カスミサービスの公式ロゴ" width="850" height="202" loading="lazy" decoding="async"></div></th></tr></thead><tbody><tr class="select-compare__band"><th scope="colgroup" colspan="3">消臭保証</th></tr><tr><td class="sym-cell select-compare__first"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">30日間</strong><small class="sym__sub">保証書を発行</small></td><td class="sym-cell"><svg class="sym sym--part" viewBox="0 0 34 34" role="img" aria-label="△ 公式サイトに記載なし"><path d="M17 4.5 30.5 29H3.5Z" stroke-linejoin="round"/></svg><strong class="sym__label">記載なし</strong><small class="sym__sub">見積時に確認</small></td><td class="sym-cell"><svg class="sym sym--part" viewBox="0 0 34 34" role="img" aria-label="△ 公式サイトに記載なし"><path d="M17 4.5 30.5 29H3.5Z" stroke-linejoin="round"/></svg><strong class="sym__label">記載なし</strong><small class="sym__sub">見積時に確認</small></td></tr><tr class="select-compare__band"><th scope="colgroup" colspan="3">公開料金（税込）</th></tr><tr><td class="sym-cell select-compare__first"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">33,000円〜</strong><small class="sym__sub">1K・1DK
+基本料金</small></td><td class="sym-cell"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">32,000円〜</strong><small class="sym__sub">消臭・消毒
+作業料金</small></td><td class="sym-cell"><svg class="sym sym--ok" viewBox="0 0 34 34" role="img" aria-label="○ 対応ありを確認。条件は見積時に"><circle cx="17" cy="17" r="13"/></svg><strong class="sym__label">現地見積</strong><small class="sym__sub">電話で概算相談</small></td></tr><tr class="select-compare__band"><th scope="colgroup" colspan="3">現地調査・見積</th></tr><tr><td class="sym-cell select-compare__first"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">無料</strong><small class="sym__sub">現地確認・出張見積</small></td><td class="sym-cell"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">無料</strong><small class="sym__sub">訪問見積
+内訳つき</small></td><td class="sym-cell"><svg class="sym sym--ok" viewBox="0 0 34 34" role="img" aria-label="○ 対応ありを確認。条件は見積時に"><circle cx="17" cy="17" r="13"/></svg><strong class="sym__label">電話で概算</strong><small class="sym__sub">総額は
+現地確認後</small></td></tr><tr class="select-compare__band"><th scope="colgroup" colspan="3">任せられる作業</th></tr><tr><td class="sym-cell select-compare__first"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">清掃〜売却</strong><small class="sym__sub">整理・買取・
+リフォームも
+自社で対応</small></td><td class="sym-cell"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">清掃〜復旧</strong><small class="sym__sub">遺品整理・
+解体・改修</small></td><td class="sym-cell"><svg class="sym sym--ok" viewBox="0 0 34 34" role="img" aria-label="○ 対応ありを確認。条件は見積時に"><circle cx="17" cy="17" r="13"/></svg><strong class="sym__label">清掃・整理</strong><small class="sym__sub">買取も対応
+改修は提携先</small></td></tr><tr class="select-compare__band"><th scope="colgroup" colspan="3">立会いなしの対応</th></tr><tr><td class="sym-cell select-compare__first"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">対応</strong><small class="sym__sub">鍵の預かり</small></td><td class="sym-cell"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">対応</strong><small class="sym__sub">鍵の預かり
+委任状が必要</small></td><td class="sym-cell"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">対応</strong><small class="sym__sub">鍵の預かり
+写真で報告</small></td></tr><tr class="select-compare__band"><th scope="colgroup" colspan="3">受付時間</th></tr><tr><td class="sym-cell select-compare__first"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">24時間365日</strong><small class="sym__sub">電話・メール</small></td><td class="sym-cell"><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><strong class="sym__label">24時間365日</strong><small class="sym__sub">電話・メール・LINE</small></td><td class="sym-cell"><svg class="sym sym--ok" viewBox="0 0 34 34" role="img" aria-label="○ 対応ありを確認。条件は見積時に"><circle cx="17" cy="17" r="13"/></svg><strong class="sym__label">電話8〜20時</strong><small class="sym__sub">LINE・メールは
+24時間</small></td></tr><tr class="select-compare__band"><th scope="colgroup" colspan="3" id="lp-first-contact">公式サイト</th></tr><tr class="select-compare__links"><td class="select-compare__first"><a data-rank-one-outbound class="select-compare__official" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="lp-comparison" aria-label="株式会社クリーンエステートの公式サイトで料金・対応を見る（別タブで開きます）">公式を見る <span aria-hidden="true">↗</span></a></td><td class=""><a class="select-compare__official" href="https://www.tokusyuseisou-progress.com/aichi/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral" target="_blank" rel="nofollow noopener" data-company="progress" data-cta="lp-comparison" aria-label="特殊清掃プログレス(株式会社プログレス 愛知店)の公式サイトで料金・対応を見る（別タブで開きます）">公式を見る <span aria-hidden="true">↗</span></a></td><td class=""><a class="select-compare__official" href="https://kasumi-ihin.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral" target="_blank" rel="nofollow noopener" data-company="kasumi-service" data-cta="lp-comparison" aria-label="有限会社カスミサービスの公式サイトで料金・対応を見る（別タブで開きます）">公式を見る <span aria-hidden="true">↗</span></a></td></tr></tbody></table></div>
+<ul class="sym-legend" aria-label="記号の意味"><li><svg class="sym sym--best" viewBox="0 0 34 34" role="img" aria-label="◎ 公式サイトで条件まで確認"><circle cx="17" cy="17" r="13"/><circle cx="17" cy="17" r="6"/></svg><span>公式サイトで条件まで確認</span></li><li><svg class="sym sym--ok" viewBox="0 0 34 34" role="img" aria-label="○ 対応ありを確認。条件は見積時に"><circle cx="17" cy="17" r="13"/></svg><span>対応ありを確認。条件は見積時に</span></li><li><svg class="sym sym--part" viewBox="0 0 34 34" role="img" aria-label="△ 公式サイトに記載なし"><path d="M17 4.5 30.5 29H3.5Z" stroke-linejoin="round"/></svg><span>公式サイトに記載なし</span></li></ul>
+</section>
+    <div class="wrap basis">
+      <p>24時間受付でも、すぐに訪問できるとは限りません。急ぐ場合は、現地確認と清掃をそれぞれいつ始められるか聞きましょう。</p>
+      <details><summary>順位の決め方と掲載について</summary>
+        <p>料金や追加費用の分かりやすさ、消臭保証、作業範囲、資格・許可の公開状況を編集部が確認しています。今回は、再脱臭の期限や費用を保証書で確認できる点を重視しました。ランキングの掲載料は受け取っていません。</p>
+        <p>「記載なし」は公式サイトで条件を確認できなかった項目です。対応の可否は各社にお問い合わせください。</p>
+        <a href="https://hajimete-tokusyuseisou.com/kijun/" target="_blank" rel="noopener">掲載・評価基準を詳しく見る</a>
+      </details>
+    </div></div>
+<section id="s-rank" class="wrap featured" aria-labelledby="best-title">
+    <div class="brand-line" id="c-clean-estate">
+      <div class="ranking"><img class="lp-rank-crown lp-rank-crown--1" src="/assets/landing/crown-balanced-1-20261116.webp" width="384" height="384" alt="1位" loading="lazy" decoding="async"><h2 id="best-title">第1位<span class="u-sr"> クリーンエステート</span></h2></div>
+      <div class="rank-overview__logo"><img src="/assets/companies/clean-estate.webp" alt="株式会社クリーンエステートの公式ロゴ" width="1245" height="247" loading="lazy" decoding="async"></div>
+    </div>
+    <p class="verdict">3社とも立ち会いなしで依頼できます。<br>1位の決め手は、<strong>再消臭の期間と費用を保証書で確認できること</strong>です。</p>
+    <div id="s-hosyou" class="guarantee">
+      <div><p class="kicker">清掃後、また臭いがしたら？</p>
+        <h3><strong>30</strong>日間の消臭保証</h3>
+        <p>施工後30日以内に対象箇所で臭いが戻った場合、クリーンエステートが状態を確認し、<strong>期間内は何度でも無料で再消臭</strong>します。</p>
+        <p class="warranty-note">見積もりの際に、どの部屋のどの箇所まで保証されるか確認しましょう。</p>
+        <a data-rank-one-outbound class="button" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-guarantee" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="detail-warranty" aria-label="公式サイトで保証の条件を見る（公式サイトを別タブで開きます）"><span>公式サイトで保証の条件を見る</span></a>
+      </div>
+      <button type="button" class="certificate" aria-haspopup="dialog" aria-controls="proof">
+        <img width="1323" height="1871" loading="lazy" src="/assets/companies/clean-estate-guarantee-20261007.webp" alt="クリーンエステートの消臭保証書">
+        <span>保証書を拡大 ＋</span>
+      </button>
+    </div>
+    <section class="treatment" aria-labelledby="treatment-title">
+      <h3 id="treatment-title">臭いを取るには、<span>床の張り替えも必要？</span></h3>
+      <div>
+        <div>
+          <h4><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6M7.5 10l1.8 1.8 3.5-4"/></svg>まず、臭いの元を確認</h4>
+          <p>床材や下地にどこまで染みているかを調べます。汚れを取り除き、状態に合わせて薬剤やオゾンで消臭します。</p>
+        </div>
+        <div>
+          <h4><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>奥に汚れや臭いが残る場合</h4>
+          <p>必要な箇所に絞って撤去や交換を提案します。見積もりには床を元に戻す費用も含まれるか、確認しましょう。</p>
+        </div>
+      </div>
+      <a data-rank-one-outbound class="text-link" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-treatment" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="detail-treatment" aria-label="公式サイトで消臭の工程を見る（公式サイトを別タブで開きます）"><span>公式サイトで消臭の工程を見る</span></a>
+    </section>
+    <aside class="promotion" aria-label="クリーンエステートの割引情報">
+      <a data-rank-one-outbound class="promotion-link" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-campaign" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="after-comparison">
+        <strong>20<span>%</span>OFF</strong>
+        <span><small>クリーンエステート公式</small>割引条件を確認する<span class="u-sr">（別タブで開きます）</span></span>
+        <span class="arrow" aria-hidden="true"></span>
+      </a>
+    </aside>
+    <div class="estate-info" id="s-cost">
+      <div>
+        <h3>クリーンエステートの基本料金</h3>
+        <table class="rates estate-rates"><caption class="u-sr">クリーンエステートの間取りごとの税込基本料金と作業時間</caption>
+          <thead><tr><th scope="col">間取り</th><th scope="col">基本料金（税込）</th><th scope="col">作業時間</th></tr></thead>
+          <tbody><tr><th scope="row">1K・1DK</th><td><strong>33,000</strong>円〜</td><td>1〜3時間</td></tr><tr><th scope="row">1LDK・2DK</th><td><strong>77,000</strong>円〜</td><td>2〜5時間</td></tr><tr><th scope="row">2LDK・3DK</th><td><strong>121,000</strong>円〜</td><td>3〜6時間</td></tr><tr><th scope="row">3LDK以上</th><td><strong>165,000</strong>円〜</td><td>半日〜</td></tr></tbody>
+        </table>
+        <p class="estimate-note">表は基本料金です。消臭や家財の搬出、補修を含めた総額は現地確認後に分かります。</p>
+        <a data-rank-one-outbound class="button outline" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-pricing" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="detail-price" aria-label="公式の料金表と作業人数を見る（公式サイトを別タブで開きます）"><span>公式の料金表と作業人数を見る</span></a>
+      </div>
+      <div class="features">
+        <div><h3><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4H4v18h16V4h-4M8 2h8v4H8zM8 11h8m-8 5h5"/></svg>現地調査と見積もりは無料</h3>
+          <p>臭いの範囲や家財の量、搬出経路を現地で確認。内訳を見てから依頼するか決められます。</p>
+        </div>
+        <div><h3><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 7l4 5 4-5 M8.5 12h7m-7 3h7M12 12v6"/></svg>追加作業の前に再見積もり</h3>
+          <p>見積もりどおりの作業なら追加料金はかかりません。作業が増えるときは変更後の金額を示し、了承を得てから進めます。</p>
+          <a data-rank-one-outbound class="text-link" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-estimate-process" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="detail-estimate" aria-label="公式で見積もりの流れを見る（公式サイトを別タブで開きます）"><span>公式で見積もりの流れを見る</span></a>
+        </div>
+      </div>
+    </div>
+    <section class="remote" id="s-flow" aria-labelledby="remote-title">
+    <p class="handover"><strong>相談から引き渡しまで</strong>現地調査の後、見積もりの内容と日程を確認してから契約します。作業後は仕上がりを確認し、作業報告と保証書を受け取ります。</p>
+    <div class="remote-intro" id="s-remote">
+      <p class="eyebrow">クリーンエステートへの依頼の流れ</p>
+      <h3 id="remote-title">遠方に住んでいて、<br><span>立ち会えないときは？</span></h3>
+      <figure class="ph">
+<img src="/assets/photos/kagi.jpg" alt="玄関ドアの鍵とドアガード" width="1200" height="900" loading="lazy" decoding="async">
+
+</figure>
+    </div>
+    <div>
+      <ol class="steps">
+        <li><h4>鍵の受け渡しを相談</h4>
+          <p>現地に行けないことを伝え、鍵の預け方と返却方法、当日の連絡先を決めます。</p></li>
+        <li><h4>残したい物を伝える</h4>
+          <p>通帳やアルバムなど、探してほしい物と処分せずに残す物を作業前に伝えます。</p></li>
+        <li><h4>作業後の写真で仕上がりを確認</h4>
+          <p>清掃した箇所の写真を受け取り、気になる点は担当者に確認できます。</p></li>
+      </ol>
+      <a data-rank-one-outbound class="text-link" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-family-remote" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="detail-remote" aria-label="立ち会いなしで依頼する方法を見る（公式サイトを別タブで開きます）"><span>立ち会いなしで依頼する方法を見る</span></a>
+    </div>
+  </section>
+  <div class="estate-care">
+    <div>
+      <h3>退去日までに片付けたい</h3>
+      <p>家財の仕分け・搬出から床や壁の原状回復まで、一つの窓口で日程を調整できます。査定で値段が付いた品は、買取額を作業費から差し引けます。</p>
+    </div>
+    <div>
+      <h3>近所の目が気になる</h3>
+      <p>社名の入っていない車での訪問に対応。マンションの共用廊下で人と会うのが心配な場合は、搬出時間や運び方を事前に相談できます。</p>
+    </div>
+  </div>
+  <div class="estate-contact">
+    <p>見積もりだけでも相談できます</p>
+    <a data-rank-one-outbound class="button" href="https://clean-estate.co.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral#pg-contact" target="_blank" rel="nofollow noopener" data-company="clean-estate" data-cta="detail-consult" aria-label="クリーンエステートに無料で相談する（公式サイトを別タブで開きます）"><span>クリーンエステートに無料で相談する</span></a>
+    <small>公式サイトで電話・フォームを選べます</small>
+  </div>
+  </section>
+<section class="wrap others" id="other-providers" aria-labelledby="other-title">
+    <h2 class="title" id="other-title">第2位・第3位の<span>料金と対応</span></h2>
+    <div class="alternatives">
+      <article id="c-progress"><div class="brand-line"><div class="ranking"><img class="lp-rank-crown lp-rank-crown--2" src="/assets/landing/crown-balanced-2-20261116.webp" width="384" height="384" alt="2位" loading="lazy" decoding="async"><h3>第2位<span class="u-sr">プログレス</span></h3></div><div class="rank-overview__logo"><img src="/assets/companies/progress.png" alt="特殊清掃プログレス(株式会社プログレス 愛知店)の公式ロゴ" width="370" height="53" loading="lazy" decoding="async"></div></div>
+      <h4>作業ごとに内訳が分かる見積書</h4><p>消臭・消毒は税込32,000円から。臭いの強さで金額が変わります。遺品整理や内装の復旧も相談できます。</p>
+      <p class="ask"><strong>見積もりでの聞き方</strong>布団や家具の搬出・処分を頼む場合、処分費を含むと総額はいくらですか？</p>
+      <a class="button outline" href="https://www.tokusyuseisou-progress.com/aichi/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral" target="_blank" rel="nofollow noopener" data-company="progress" data-cta="detail-other" aria-label="プログレスの公式サイトへ（公式サイトを別タブで開きます）"><span>プログレスの公式サイトへ</span></a></article>
+      <article id="c-kasumi-service"><div class="brand-line"><div class="ranking"><img class="lp-rank-crown lp-rank-crown--3" src="/assets/landing/crown-balanced-3-20261116.webp" width="384" height="384" alt="3位" loading="lazy" decoding="async"><h3>第3位<span class="u-sr">カスミサービス</span></h3></div><div class="rank-overview__logo"><img src="/assets/companies/kasumi-service.png" alt="有限会社カスミサービスの公式ロゴ" width="850" height="202" loading="lazy" decoding="async"></div></div>
+      <h4>電話で概算、訪問後に正式見積もり</h4><p>家財の買取額を作業費に充てられます。清掃後にリフォームが必要な場合は提携先の紹介を受けられます。</p>
+      <p class="ask"><strong>見積もりでの聞き方</strong>処分にかかる費用と、買取で差し引く金額を分けて教えてもらえますか？</p>
+      <a class="button outline" href="https://kasumi-ihin.jp/?utm_source=hajimete-tokusyuseisou&amp;utm_medium=referral" target="_blank" rel="nofollow noopener" data-company="kasumi-service" data-cta="detail-other" aria-label="カスミサービスの公式サイトへ（公式サイトを別タブで開きます）"><span>カスミサービスの公式サイトへ</span></a></article>
+    </div>
+  </section>
+<section class="consult" id="s-consult" aria-labelledby="consult-title">
+    <div class="wrap">
+      <h2 class="title" id="consult-title">初めての相談、<span>何を伝えればいい？</span></h2>
+      <div class="consult-body" data-clarity-mask="true">
+        <div>
+          <p>まずは物件のある市区町村と、分かる範囲のお部屋の状況を伝えます。まだ中に入れていない場合は、そのまま伝えて大丈夫です。</p>
+          <fieldset hidden><legend>相談文に加える内容<small>複数選択可</small></legend>
+            <label><input type="checkbox" value="急いでいます。現地確認と清掃を、それぞれ最短でいつお願いできますか。">急いでいる</label><label><input type="checkbox" value="立ち会えないため、鍵の受け渡し方法と作業後の写真報告について教えてください。">立ち会えない</label><label><input type="checkbox" value="遺品の整理も希望します。残す物を指定し、家財の搬出・処分費と買取額を分けて見積もれますか。">遺品も整理したい</label><label><input type="checkbox" value="退去日が近いため、必要な補修と引き渡しまでの日程も相談したいです。">退去日が近い</label>
+          </fieldset>
+        </div>
+        <div class="sample">
+          <h3>電話やフォームで使える相談文</h3>
+          <p id="message" aria-live="polite">愛知県〇〇市の物件で、特殊清掃を検討しています。清掃と消臭を含む総額と、臭いが戻った場合の保証について教えていただけますか。</p>
+          <div class="copy-actions" hidden><button type="button" id="copy-message"><svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M3 16V4a2 2 0 0 1 2-2h10"/></svg>相談文をコピー</button><span role="status"></span></div>
+        </div>
+      </div>
+      <a class="button" href="#lp-first-contact">比較表で相談先を選ぶ</a>
+    </div>
+  </section>
+<section class="faq wrap" id="s-faq" aria-labelledby="faq-title">
+    <h2 class="title" id="faq-title">相談する前の<span>よくある質問</span></h2>
+    <details><summary>今日中に来てもらえますか？</summary>
+    <div><p>場所と予約状況によって変わります。急ぐ場合は電話で市区町村と希望の時間を伝え、現地確認と清掃をそれぞれいつ始められるか聞いてください。</p></div></details><details><summary>まだ部屋に入っていません。写真は必要ですか？</summary>
+    <div><p>室内の写真がなくても、まずは所在地と分かる範囲の状況を伝えてください。見積もりのために無理に入室する必要はありません。</p></div></details><details><summary>立ち会えなくても頼めますか？</summary>
+    <div><p>掲載の3社はいずれも鍵の預かりに対応しています。委任状の要否、鍵の返却方法、作業後の写真を受け取れるかを確認しましょう。</p></div></details><details><summary>見積もりだけでも大丈夫ですか？</summary>
+    <div><p>見積もりを取ってから依頼するかどうかを決められます。出張費の有無、作業の範囲、追加料金がかかる条件を先に確認してください。</p></div></details><details><summary>賃貸の退去日が迫っているときは？</summary>
+    <div><p>退去日と管理会社の立ち会い日を伝え、清掃・搬出・補修がそれぞれいつ終わるか確認します。床や壁の工事が必要な場合は、着工前に管理会社と範囲をすり合わせましょう。</p></div></details><details><summary>清掃後に臭いが戻ったら？</summary>
+    <div><p>作業日、臭いが戻った日、気になる場所を施工した会社に伝えます。保証書を手元に用意し、再訪の出張費と再消臭のどこまでが保証の対象か確認してください。</p></div></details><details><summary>近所に知られずに頼めますか？</summary>
+    <div><p>社名のない車両を希望する場合は、事前に対応できるか聞いてみましょう。荷物を搬出する時間帯や共用廊下の通り方も相談できます。</p></div></details>
+    <a class="back" href="#s-compare">3社の比較表に戻る</a>
+  </section></main>
+  <footer><div class="wrap"><small>© はじめての特殊清掃</small><nav aria-label="サイト情報"><a href="https://hajimete-tokusyuseisou.com/operator/">運営者情報</a><a href="https://hajimete-tokusyuseisou.com/privacy/">プライバシーポリシー</a></nav></div></footer>
+  <dialog id="proof" aria-label="消臭保証書"><form method="dialog"><button autofocus>閉じる ×</button></form>
+    <img width="1323" height="1871" loading="lazy" src="/assets/companies/clean-estate-guarantee-20261007.webp" alt="消臭保証書の拡大画像">
+  </dialog>
+</template>
+<script>(function mount(initComparison) {
+  const root = document.documentElement;
+  const template = document.getElementById('aichi-comparison');
+  if (root.dataset.aichiLp !== 'b') {
+    template.remove();
+    return;
+  }
+  const content = template.content;
+  if (!content || !content.querySelector('#main') || !document.body.replaceChildren) return;
+  document.querySelectorAll('head link[rel=stylesheet], head script[type="application/ld+json"]').forEach(el => el.remove());
+  document.head.appendChild(content.querySelector('style'));
+  document.body.className = '';
+  root.id = 'top';
+  document.title = template.dataset.title;
+  document.body.replaceChildren(content);
+  root.removeAttribute('data-lp-pending');
+  initComparison();
+})(function initComparison() {
+  const proof = document.getElementById('proof');
+  document.querySelector('.certificate').addEventListener('click', () => proof.showModal());
+  proof.addEventListener('click', event => { if (event.target === proof) proof.close(); });
+
+  const options = document.querySelector('.consult fieldset');
+  const message = document.getElementById('message');
+  const base = message.textContent;
+  const status = document.querySelector('.copy-actions [role="status"]');
+  function updateMessage() {
+    const extra = Array.from(options.querySelectorAll('input:checked'), input => input.value);
+    message.textContent = [base, ...extra].join('\n');
+    status.textContent = '';
+  }
+  options.hidden = false;
+  document.querySelector('.copy-actions').hidden = false;
+  options.addEventListener('change', updateMessage);
+  window.addEventListener('pageshow', updateMessage);
+  document.getElementById('copy-message').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message.textContent);
+      status.textContent = 'コピーしました';
+    } catch {
+      window.getSelection().selectAllChildren(message);
+      status.textContent = '選択した文を手動でコピーしてください';
+    }
+  });
+});</script>
+<script>// Included once after the chosen markup. The shared site.js owns lp_rank1_outbound.
+// Use finite event names so variant/placement counts work without custom dimensions.
+(function () {
+  'use strict';
+  const root = document.documentElement;
+  const { lpExperiment: experiment, aichiLp: variant } = root.dataset;
+  if (!experiment || root.hasAttribute('data-lp-pending') || !['a', 'b'].includes(variant)) return;
+  const group = experiment + '_' + variant;
+  const target = 'a[data-rank-one-outbound][data-company="clean-estate"]';
+  const isEstate = link => link.matches(target) && /^(www\.)?clean-estate\.co\.jp$/.test(link.hostname);
+  const entryHash = location.hash;
+  const navigation = window.performance?.getEntriesByType?.('navigation')[0];
+  const topEntry = !entryHash && !window.scrollY && !['back_forward', 'reload'].includes(navigation?.type);
+  const threshold = Math.round(window.innerHeight / 2);
+  const once = new Set();
+
+  function send(action, params = {}, repeat = false) {
+    if (document.visibilityState !== 'visible' || typeof window.gtag !== 'function') return;
+    if (!repeat && once.has(action)) return;
+    try {
+      window.gtag('event', group + '_' + action, {
+        lp_experiment: experiment, lp_variant: variant, transport_type: 'beacon', ...params
+      });
+      if (!repeat) once.add(action);
+    } catch { /* A tag failure must not prevent navigation. */ }
+  }
+
+  function view() {
+    send('view');
+    if (topEntry) send('top');
+  }
+
+  // Keys come only from markup, never from user input or the incoming URL.
+  const slots = new Map();
+  function watch(node, name) {
+    if (node) slots.set(node, name);
+  }
+  document.querySelectorAll('a[data-company]').forEach(link => {
+    let key = link.dataset.cta;
+    if (key === 'lp-comparison' || key === 'detail-other') {
+      key = (key === 'lp-comparison' ? 'table_' : 'other_') + link.dataset.company;
+    }
+    if (key === 'case-okazaki-tokushu-living-floor') key = 'case';
+    if (isEstate(link)) {
+      const dest = new URL(link.href);
+      dest.searchParams.set('utm_content', group);
+      link.href = dest.href;
+    }
+    if (key) watch(link, key.replace(/-/g, '_'));
+  });
+  const actions = {
+    '.jump': 'compare', '.warning a:not([data-company])': 'prepare',
+    '.head-link': 'officials', '.certificate, a[href="#lp-guarantee-document"]': 'proof',
+    '#copy-message': 'copy', '.consult .button': 'choose',
+    'a[href="#s-compare"]:not(.jump)': 'return', 'a[data-cta="story"]': 'story'
+  };
+  for (const [selector, key] of Object.entries(actions)) {
+    document.querySelectorAll(selector).forEach(el => watch(el, key));
+  }
+
+  function click(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const el = event.target.closest?.('a,button,summary');
+    if (!el || document.visibilityState !== 'visible') return;
+    view();
+    if (topEntry) send('continue');
+    const key = slots.get(el);
+    if (!key) return;
+    const params = { placement: el.dataset.cta || key };
+    send('show_' + key, params);
+    send('click_' + key, params, true);
+    if (isEstate(el)) send('outbound', params);
+  }
+  document.addEventListener('click', click);
+  document.addEventListener('auxclick', click);
+
+  // Do not credit sections skipped by a fragment jump or a scroll restoration.
+  const sections = new Map([
+    [document.querySelector('#s-compare .select-compare__table'), 'compare'],
+    // #c-clean-estate wraps the entire company in A, but only the header in B.
+    [document.querySelector('#c-clean-estate .rank-company-head, #c-clean-estate.brand-line'), 'rank1']
+  ]);
+  const unseen = new Map([...sections, ...slots]);
+  unseen.delete(null);
+  let ready = !entryHash && !['reload', 'back_forward'].includes(navigation?.type);
+  let queued = false;
+  function scan() {
+    queued = false;
+    if (!ready || document.visibilityState !== 'visible') return;
+    const reached = [];
+    for (const [el, key] of unseen) {
+      const r = el.getBoundingClientRect();
+      const width = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
+      const height = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      if (width <= 0 || height <= 0) continue;
+      if (key !== 'compare' && width * height < r.width * r.height / 2) continue;
+      reached.push([el, key]);
+    }
+    for (const [el, key] of reached) {
+      if (slots.has(el)) send('show_' + key, { placement: el.dataset.cta || key });
+      else send(key);
+      unseen.delete(el);
+    }
+    if (topEntry && window.scrollY >= threshold) send('continue');
+  }
+  function schedule() {
+    if (!queued && ready && document.visibilityState === 'visible') {
+      queued = true;
+      window.requestAnimationFrame(scan);
+    }
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', () => {
+    if (ready) return schedule();
+    let y = window.scrollY, stable = 0;
+    function settle() {
+      stable = y === window.scrollY ? stable + 1 : 0;
+      y = window.scrollY;
+      if (stable < 2) return window.requestAnimationFrame(settle);
+      ready = true;
+      schedule();
+    }
+    window.requestAnimationFrame(settle);
+  });
+  document.addEventListener('visibilitychange', () => { view(); schedule(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof window.clarity === 'function') window.clarity('set', experiment, variant);
+    schedule();
+  }, { once: true });
+  window.addEventListener('load', schedule, { once: true });
+  document.addEventListener('toggle', schedule, true);
+  view();
+  schedule();
+})();
+</script>
 <script src="/lp/assets/site.js?v=20261212-fv1" defer></script>
 </body>
 </html>
